@@ -54,7 +54,7 @@ function mc(g){
 const cssVar = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 
 /* =====================================================================
-   Theme (light/dark/system + accent) — persisted in localStorage
+   Theme (light/dark/system + accent): persisted in localStorage
    ===================================================================== */
 let themePref = 'light', accentName = 'indigo';
 try {

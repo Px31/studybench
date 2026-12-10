@@ -22,7 +22,7 @@ const decks = () => API.state.flashcards;
 const findItem = (col, id) => API.state[col].find(x => x.id === id);
 
 /* =====================================================================
-   AI agent mode — the app asks at first launch, and detects Claude via the
+   AI agent mode: the app asks at first launch, and detects Claude via the
    MCP heartbeat (data/.ai_seen.json, exposed as aiSeen by /api/state).
    Offline ('no' or unanswered + no detection): question bank + standard
    explanations still work; Claude-prompt UI hides itself.
@@ -86,7 +86,7 @@ async function copyText(s){
     document.execCommand('copy'); ta.remove(); toast('Copied to clipboard');
   }
 }
-/* ---- MCP client configs — first-launch wizard + Settings → Local AI ----
+/* ---- MCP client configs: first-launch wizard + Settings → Local AI ----
    The server reports its own install path in /api/state, so the snippets
    below always carry the exact math_platform_mcp.py path of this machine. */
 const mcpScript = () => (API.state.install && API.state.install.mcp) || 'math_platform_mcp.py';
@@ -155,7 +155,7 @@ const readAsDataUrl = f => new Promise((res, rej) => {
 async function uploadPhotos(files, existing = 0){
   const room = Math.max(0, MAX_PHOTOS - existing);
   const imgs = [...files].filter(f => f.type.startsWith('image/'));
-  if (imgs.length > room){ toast(`Photo limit is ${MAX_PHOTOS} — keeping the first ${room}`); imgs.length = room; }
+  if (imgs.length > room){ toast(`Photo limit is ${MAX_PHOTOS}: keeping the first ${room}`); imgs.length = room; }
   const names = [];
   for (const f of imgs){
     const r = await jfetch('/api/media', 'POST', { name: f.name, data: await readAsDataUrl(f) });
@@ -188,10 +188,10 @@ const researchPrompt = topic =>
 4. If the topic suits it, also make a flashcard deck from it with save_flashcards.`;
 
 const deckPrompt = k =>
-`Use the math-platform MCP server: create a flashcard deck from knowledge card #${k.id} "${k.title}" — 15-25 cards as {front, back} pairs covering the key facts, formulas and traps. Save it with save_flashcards.`;
+`Use the math-platform MCP server: create a flashcard deck from knowledge card #${k.id} "${k.title}" (15-25 cards as {front, back} pairs covering the key facts, formulas and traps). Save it with save_flashcards.`;
 
 const explainPrompt = q =>
-`Explain this Studybench test question in depth — what concept it tests, how to work it step by step, why each wrong option is tempting but incorrect, and one similar worked example:
+`Explain this Studybench test question in depth: what concept it tests, how to work it step by step, why each wrong option is tempting but incorrect, and one similar worked example:
 
 QUESTION: ${q.prompt}
 
@@ -203,9 +203,9 @@ The standard explanation says: ${q.explanation.join(' / ')}`;
 
 const photoTestPrompt = (k, n = 15) =>
 `Use the math-platform MCP server: build a multiple-choice practice test (up to ${n} questions) from knowledge card #${k.id} "${k.title}".
-The card has ${((k.images || []).length)} photo${(k.images || []).length === 1 ? '' : 's'} of my study material — see its "images" field; the files live in the data/media folder of my Studybench install (same folder as this MCP server).
+The card has ${((k.images || []).length)} photo${(k.images || []).length === 1 ? '' : 's'} of my study material (see its "images" field); the files live in the data/media folder of my Studybench install (same folder as this MCP server).
 1. Read every photo and combine what they show with the card's text material.
-2. Author up to ${n} multiple-choice questions from that material using the question schema (in the MCP server docs) — cover what the photos cover, not just the text.
+2. Author up to ${n} multiple-choice questions from that material using the question schema (in the MCP server docs): cover what the photos cover, not just the text.
 3. Save it with save_test(title, questions, knowledge_ids=[${k.id}]).
 Summarize when done.`;
 

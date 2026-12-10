@@ -111,7 +111,7 @@ function viewHome(){
     </div>` : `
     <div class="sect"><div class="empty">
       <h3>Nothing on the shelf yet</h3>
-      <p>${aiOn() ? 'Paste your study material into Claude and ask it for a test, or add material here directly.' : 'Add your study material here — tests generate right in the browser from the built-in question bank.'}</p>
+      <p>${aiOn() ? 'Paste your study material into Claude and ask it for a test, or add material here directly.' : 'Add your study material here. Tests generate right in the browser from the built-in question bank.'}</p>
       <button class="btn primary" id="empty-add">＋ Add material</button>
     </div></div>`}
     </div>
@@ -157,7 +157,7 @@ function addKnowledgeModal(){
   openModal(`
     <h2>Add knowledge</h2>
     <div class="msub">Paste notes, snap photos of your book or handouts (up to ${MAX_PHOTOS}), or both.${aiOn() ? ' Claude can also add cards via the MCP server.' : ''}</div>
-    <div class="field"><label>Title</label><input type="text" id="f-title" placeholder="e.g. Unit 4 — Quadratics"></div>
+    <div class="field"><label>Title</label><input type="text" id="f-title" placeholder="e.g. Unit 4: Quadratics"></div>
     <div class="field"><label>Topics (comma separated)</label><input type="text" id="f-topics" placeholder="quadratics, complex numbers, …"></div>
     <div class="field"><label>Material</label><textarea id="f-material" placeholder="Paste your learning material here… (optional if you add photos)"></textarea></div>
     <div class="field"><label>Photos (up to ${MAX_PHOTOS})</label>
@@ -222,12 +222,12 @@ function knowledgeModal(id){
     <div class="msub"><span class="badge ${esc(k.source)}">${esc(k.source)}</span> &nbsp;added ${fmtDate(k.createdAt)} · ${nTests} test${nTests === 1 ? '' : 's'} from this card${k.archived ? ' · archived' : ''}${imgs.length ? ` · ${imgs.length} photo${imgs.length === 1 ? '' : 's'}` : ''}</div>
     <div class="topics" style="margin-bottom:14px">${(k.topics || []).map(t => `<span class="topic">${esc(t)}</span>`).join('')}</div>
     ${imgs.length ? `
-    <div class="field"><label>Photos — click one to open full size</label>
+    <div class="field"><label>Photos: click one to open full size</label>
       <div class="thumbs" id="k-thumbs">${imgs.map(n => `
         <div class="thumb"><a href="${mediaUrl(n)}" target="_blank"><img src="${mediaUrl(n)}" alt=""></a><button class="x" data-n="${esc(n)}" title="Remove photo">✕</button></div>`).join('')}
       </div>
     </div>` : ''}
-    <div class="material">${esc(k.material) || '<i>No text material — this card is photos.</i>'}</div>
+    <div class="material">${esc(k.material) || '<i>No text material; this card is photos.</i>'}</div>
     <div class="field"><label>${imgs.length >= MAX_PHOTOS ? 'Photo limit reached' : `Add photos (up to ${MAX_PHOTOS})`}</label>
       <input type="file" id="k-photos" accept="image/*" multiple ${imgs.length >= MAX_PHOTOS ? 'disabled' : ''}>
     </div>
@@ -270,7 +270,7 @@ function quickTestModal(k){
   const ai = aiOn();
   openModal(`
     <h2>Quick test</h2>
-    <div class="msub">${esc(k.title)}${photos && !math && ai ? ` — ${photos} photo${photos === 1 ? '' : 's'} on this card; Claude reads them and authors up to 15 questions.` : math ? '' : ` — no built-in generators match these topics, so tests draw from the confirmed question bank${ai ? ' (or ask Claude to author them)' : ''}.`}</div>
+    <div class="msub">${esc(k.title)}${photos && !math && ai ? `: ${photos} photo${photos === 1 ? '' : 's'} on this card; Claude reads them and authors up to 15 questions.` : math ? '' : `: no built-in generators match these topics, so tests draw from the confirmed question bank${ai ? ' (or ask Claude to author them)' : ''}.`}</div>
     <div class="field"><label>Number of questions</label>
       <select id="f-count">${[10, 20, 30, 50].map(n => `<option ${n === 20 ? 'selected' : ''}>${n}</option>`).join('')}</select>
     </div>
@@ -288,8 +288,8 @@ function quickTestModal(k){
   $('#qgen').onclick = async () => {
     const n = Math.max(1, Math.min(200, +$('#f-custom').value || +$('#f-count').value));
     const qs = generateLocal(k.topics, n);
-    if (!qs){ toast('No questions available — question bank empty and no generators matched'); return; }
-    const t = await API.post('tests', { title: `${k.title} — ${qs.length} questions`, knowledgeIds: [k.id], numQuestions: qs.length, source: 'local', archived: false, questions: qs });
+    if (!qs){ toast('No questions available: question bank empty and no generators matched'); return; }
+    const t = await API.post('tests', { title: `${k.title}: ${qs.length} questions`, knowledgeIds: [k.id], numQuestions: qs.length, source: 'local', archived: false, questions: qs });
     closeModal();
     startPlayer(t);
   };
@@ -302,7 +302,7 @@ function viewLibrary(){
   const items = lib();
   $('#view').innerHTML = `
     <div class="viewhead headrow">
-      <div><div class="overline">Knowledge</div><h1>Library</h1><div class="sub">${items.length} card${items.length === 1 ? '' : 's'} — your raw material. Add it here, or let Claude add it.</div></div>
+      <div><div class="overline">Knowledge</div><h1>Library</h1><div class="sub">${items.length} card${items.length === 1 ? '' : 's'}: your raw material. Add it here, or let Claude add it.</div></div>
       <button class="btn primary" id="add-k">＋ Add knowledge</button>
     </div>
     ${items.length ? `<div class="grid3">${items.map(k => `
@@ -332,7 +332,7 @@ function viewTests(){
   $('#view').innerHTML = `
     <div class="viewhead">
       <div class="overline">Practice</div><h1>Tests</h1>
-      <div class="sub">${items.length} test${items.length === 1 ? '' : 's'} — generated here in the browser or by Claude through the MCP server.</div>
+      <div class="sub">${items.length} test${items.length === 1 ? '' : 's'}: generated here in the browser or by Claude through the MCP server.</div>
     </div>
     ${items.length ? items.slice().reverse().map(t => `
       <div class="rowcard">
@@ -396,7 +396,7 @@ function viewPlayer(){
   $('#view').innerHTML = `
     <div class="progress-row">
       <div class="progress-track"><div class="progress-fill" id="bar" style="width:${idx / n * 100}%"></div></div>
-      <div class="progress-label">Question ${idx + 1} of ${n} — ${esc(P.test.title)}</div>
+      <div class="progress-label">Question ${idx + 1} of ${n}: ${esc(P.test.title)}</div>
     </div>
     <div class="qcard" id="qcard">
       <span class="qcat">${esc(q.category)}</span>
@@ -458,7 +458,7 @@ function submitAnswer(choice){
   feedbackPanel(right ? 'good' : 'bad');
 }
 
-/* "I don't know" — flags the question (counts as wrong), reveals the answer,
+/* "I don't know" flags the question (counts as wrong), reveals the answer,
    and drops straight into the walkthrough so a fresh similar problem can
    win it back. */
 function markDk(){
@@ -483,8 +483,8 @@ function feedbackPanel(kind){
   const last = P.idx === P.qs.length - 1;
   const verdict =
     kind === 'good' ? '✓ Correct!' :
-    kind === 'bad'  ? '✗ Not quite — the answer is ' + mathHTML(q.options[q.correctIndex]) :
-                      '🤷 You flagged this one — the answer is ' + mathHTML(q.options[q.correctIndex]);
+    kind === 'bad'  ? '✗ Not quite. The answer is ' + mathHTML(q.options[q.correctIndex]) :
+                      '🤷 You flagged this one. The answer is ' + mathHTML(q.options[q.correctIndex]);
   $('#fb').innerHTML = `
     <div class="slide fb"><div class="fb-in">
       <div class="feedback ${kind}">
@@ -515,7 +515,7 @@ function toggleExplain(q){
   if (E.classList.contains('open')){ E.classList.remove('open'); return; }
   E.innerHTML = `
     <div class="ex-in">
-      <div class="learn-head">💡 Explanation${aiOn() ? '' : ' — standard'}</div>
+      <div class="learn-head">💡 Explanation${aiOn() ? '' : ' (standard)'}</div>
       <ol class="explain-list">${(q.explanation && q.explanation.length ? q.explanation : ['No steps recorded for this question.']).map(s => `<li>${mathHTML(s)}</li>`).join('')}</ol>
       <div class="learn-nav">
         <button class="btn ghost sm" id="exprac">🎯 Practice a similar problem</button>
@@ -534,14 +534,14 @@ function toggleExplain(q){
 /* ---- Hint: a pre-answer nudge (topic strategy or the first step) ---- */
 const HINTS = [
   [/graph|parabola|vertex|axis/i, 'Read the vertex form y = a(x−h)² + k: the vertex is (h, k), and the sign inside the parentheses moves the other way.'],
-  [/transform/i, 'Track the moves in order — h slides horizontal (opposite sign), k slides vertical, a stretches or flips.'],
+  [/transform/i, 'Track the moves in order: h slides horizontal (opposite sign), k slides vertical, a stretches or flips.'],
   [/factor/i, 'Pull out the GCF first, then look for two numbers that multiply to c and add to b.'],
   [/square root/i, 'Isolate the squared term, take the root of both sides, and remember the ±.'],
-  [/completing/i, 'Half the x-coefficient, square it, add to both sides — the left side collapses to a perfect square.'],
+  [/completing/i, 'Half the x-coefficient, square it, add to both sides; the left side collapses to a perfect square.'],
   [/rational|restrict/i, 'Factor top and bottom and cancel; restrictions are the values that make the denominator zero.'],
-  [/complex|imaginary/i, 'i² = −1 — combine real with real and imaginary with imaginary, then write a + bi.'],
+  [/complex|imaginary/i, 'i² = −1, so combine real with real and imaginary with imaginary, then write a + bi.'],
   [/radical/i, 'Pull perfect squares out of the radicand, then combine like radicals.'],
-  [/quadrat|solve/i, 'Try factoring first, then square roots, then completing the square — pick the form that fits.'],
+  [/quadrat|solve/i, 'Try factoring first, then square roots, then completing the square; pick the form that fits.'],
 ];
 function hintText(q){
   const t = String(q.category || '') + ' ' + String(q.prompt || '');
@@ -553,7 +553,7 @@ function toggleHint(q){
   if (H.classList.contains('open')){ H.classList.remove('open'); return; }
   H.innerHTML = `
     <div class="hint-in">
-      <div class="learn-head">💡 Hint — ${esc(q.category || 'this topic')}</div>
+      <div class="learn-head">💡 Hint: ${esc(q.category || 'this topic')}</div>
       <p class="hint-t">${esc(hintText(q))}</p>
     </div>`;
   H.classList.add('open');
@@ -619,8 +619,8 @@ function renderLearn(){
     LN.nailed = true;
   }
   L.innerHTML = `
-    <div class="learn-head">🎯 Practice — ${LN.reused ? 'same problem, fresh eyes' : 'a fresh problem on ' + esc(pq.category)}</div>
-    ${LN.reused ? '<div class="learn-note">No new variant available for this one — work it again using the steps above.</div>' : ''}
+    <div class="learn-head">🎯 Practice: ${LN.reused ? 'same problem, fresh eyes' : 'a fresh problem on ' + esc(pq.category)}</div>
+    ${LN.reused ? '<div class="learn-note">No new variant available for this one. Work it again using the steps above.</div>' : ''}
     <div class="learn-pq">${mathHTML(pq.prompt)}${gq ? '<div class="graphbox"><canvas width="300" height="300"></canvas></div>' : ''}</div>
     <div class="options">${pq.options.map((o, i) => `
       <button class="option" data-pi="${i}" ${answered ? 'disabled' : ''}>
@@ -632,23 +632,23 @@ function renderLearn(){
     <div class="learn-nav">
       <button class="btn ghost sm" id="lwalk">↩ Walk me through it again</button>
       ${!answered ? '<button class="btn primary sm" id="psubmit" disabled>Check answer</button>'
-        : right ? `<button class="btn primary sm" id="lback">${LN.nailed ? '✓ Recovered — back to the test' : 'Back to the test'} →</button>`
+        : right ? `<button class="btn primary sm" id="lback">${LN.nailed ? '✓ Recovered: back to the test' : 'Back to the test'} →</button>`
         : '<button class="btn ghost sm" id="ltry">Try another one →</button><button class="btn primary sm" id="lback">Back to the test</button>'}
     </div>`;
   if (gq) drawParabola($('#learn canvas'), gq.a, gq.h, gq.k);
   if (answered && !right){
     $('#learn-fb').innerHTML = `
       <div class="learn-msg bad">
-        <div class="verdict">✗ Not quite — the answer is ${mathHTML(pq.options[pq.correctIndex])}. Here's why:</div>
+        <div class="verdict">✗ Not quite. The answer is ${mathHTML(pq.options[pq.correctIndex])}. Here's why:</div>
         <ol>${pq.explanation.map(s => `<li>${mathHTML(s)}</li>`).join('')}</ol>
       </div>`;
   } else if (answered && right){
     $('#learn-fb').innerHTML = `
-      <div class="learn-msg good"><div class="verdict">✓ ${LN.nailed ? 'Nailed it — you won this question back.' : 'Nailed it!'}</div></div>`;
+      <div class="learn-msg good"><div class="verdict">✓ ${LN.nailed ? 'Nailed it. You won this question back.' : 'Nailed it!'}</div></div>`;
     if (LN.viaDk && LN.nailed){
       const panel = $('#fb .feedback.dk');
       if (panel) panel.innerHTML = `
-        <div class="verdict">✓ Recovered — you flagged it, worked the steps, and nailed a fresh problem.</div>
+        <div class="verdict">✓ Recovered: you flagged it, worked the steps, and nailed a fresh problem.</div>
         <ol>${LN.origin.explanation.map(s => `<li>${esc(s)}</li>`).join('')}</ol>`;
     }
   }
@@ -681,8 +681,8 @@ function viewResults(){
     byCat[q.category].tot++;
     if (answers[i] === q.correctIndex) byCat[q.category].got++;
   });
-  const msg = pct >= 90 ? 'Outstanding — exam ready.' : pct >= 75 ? 'Strong work. Review the misses below.' :
-              pct >= 60 ? 'Solid base — the missed topics need another pass.' : 'Time to revisit the explanations and retest.';
+  const msg = pct >= 90 ? 'Outstanding. Exam ready.' : pct >= 75 ? 'Strong work. Review the misses below.' :
+              pct >= 60 ? 'Solid base. The missed topics need another pass.' : 'Time to revisit the explanations and retest.';
   const C = 2 * Math.PI * 70;
   const missed = qs.map((q, i) => ({ q, i })).filter(({ q, i }) => answers[i] !== q.correctIndex);
 
@@ -697,7 +697,7 @@ function viewResults(){
         <text id="ring-pct" x="85" y="93" text-anchor="middle" fill="${cssVar('--ink')}" font-size="34" font-weight="700">0%</text>
       </svg>
       <h2 id="score-big">0 / ${n}</h2>
-      <div class="sub">${esc(test.title)} — ${msg}</div>
+      <div class="sub">${esc(test.title)}: ${msg}</div>
       ${dkCount ? `<div class="dk-stat">🤷 ${dkCount} didn't know${recCount ? ` · ✓ ${recCount} recovered` : ''}</div>` : ''}
       <div class="catgrid">
         ${Object.entries(byCat).map(([c, v]) => `
@@ -712,8 +712,8 @@ function viewResults(){
         <button class="btn ghost" id="toTests">All tests</button>
       </div>
     </div>
-    ${missed.length === 0 ? `<div class="perfect">✦ Perfect score — every question correct!</div>` : `
-      <div class="review-title">Review — ${missed.length} missed question${missed.length > 1 ? 's' : ''}</div>
+    ${missed.length === 0 ? `<div class="perfect">✦ Perfect score: every question correct!</div>` : `
+      <div class="review-title">Review: ${missed.length} missed question${missed.length > 1 ? 's' : ''}</div>
       <div class="jumpchips">
         ${missed.map(({ i }) => `<button class="chip jump" data-jump="rv-${i}">Q${i + 1}</button>`).join('')}
       </div>
@@ -726,7 +726,7 @@ function viewResults(){
           </div>
           <div class="rq"><strong>Q${i + 1}.</strong> ${mathHTML(q.prompt)}</div>
           ${graphFor(q) ? `<div class="graphbox ri-graph"><canvas width="240" height="240"></canvas></div>` : ''}
-          <div class="ansline yours">Your answer: ${esc(P.donk.has(i) ? 'flagged — didn\'t know it' : q.options[answers[i]])}</div>
+          <div class="ansline yours">Your answer: ${esc(P.donk.has(i) ? 'flagged (didn\'t know it)' : q.options[answers[i]])}</div>
           <div class="ansline right">Correct answer: ${mathHTML(q.options[q.correctIndex])}</div>
           <button class="btn ghost sm steps-toggle" data-steps="rvx-${i}">Show steps</button>
           <ol hidden id="rvx-${i}">${q.explanation.map(s => `<li>${mathHTML(s)}</li>`).join('')}</ol>
@@ -769,7 +769,7 @@ function viewResults(){
       back: q.options[q.correctIndex] + (q.explanation.length ? '\n\n' + q.explanation.join('\n') : ''),
       learned: false
     }));
-    const d = await API.post('flashcards', { title: `Missed — ${test.title}`, knowledgeIds: test.knowledgeIds || [], cards });
+    const d = await API.post('flashcards', { title: `Missed: ${test.title}`, knowledgeIds: test.knowledgeIds || [], cards });
     toast('Flashcard deck created');
     openDeck(d.id);
   };
@@ -824,7 +824,7 @@ function viewDeck(){
     $('#view').innerHTML = `
       <div class="fc-done">
         <h2>Deck complete</h2>
-        <div class="sub">${esc(deck.title)} — ${learned} of ${deck.cards.length} marked learned</div>
+        <div class="sub">${esc(deck.title)}: ${learned} of ${deck.cards.length} marked learned</div>
         <div class="actions">
           <button class="btn primary" id="dagain">Study again</button>
           <button class="btn ghost" id="dshuffle">Shuffle & study</button>
@@ -848,7 +848,7 @@ function viewDeck(){
       </div>
     </div>
     <div class="fc-stage">
-      <div class="fc-card" id="fc-card" tabindex="0" role="button" aria-label="Flashcard — press Enter to flip">
+      <div class="fc-card" id="fc-card" tabindex="0" role="button" aria-label="Flashcard: press Enter to flip">
         <div class="fc-inner">
           <div class="fc-face front">
             <span class="tag">Question</span>
@@ -910,7 +910,7 @@ function viewArchive(){
   $('#view').innerHTML = `
     <div class="viewhead">
       <div class="overline">Storage</div><h1>Archive</h1>
-      <div class="sub">${K.length + T.length} archived item${K.length + T.length === 1 ? '' : 's'} — out of the way, not deleted.</div>
+      <div class="sub">${K.length + T.length} archived item${K.length + T.length === 1 ? '' : 's'}: out of the way, not deleted.</div>
     </div>
     <div class="archsect">
       <div class="sect-head"><h2>Knowledge (${K.length})</h2></div>
@@ -1035,13 +1035,13 @@ function commandPalette(){
 function agentSetupModal(){
   openModal(`
     <h2>Welcome to Studybench</h2>
-    <div class="msub">Demo data is already loaded — a semester exam and a flashcard deck. Pick how you'll make your own material, or just explore.</div>
+    <div class="msub">Demo data is already loaded: a semester exam and a flashcard deck. Pick how you'll make your own material, or just explore.</div>
     <div class="setupgrid">
       <div class="setupcard">
         <h4>Claude Desktop</h4>
-        <div class="desc">Paste material or photos into Claude and ask for a test — the <b>math-platform</b> MCP connector files it here.</div>
+        <div class="desc">Paste material or photos into Claude and ask for a test; the <b>math-platform</b> MCP connector files it here.</div>
         <pre class="promptbox cfgpre">${esc(claudeMcpConfig())}</pre>
-        <div class="desc">Merge into the <b>mcpServers</b> block of <span class="kbd">claude_desktop_config.json</span> — Windows <b>%APPDATA%\\Claude</b>, macOS <b>~/Library/Application Support/Claude</b> — then restart Claude.</div>
+        <div class="desc">Merge into the <b>mcpServers</b> block of <span class="kbd">claude_desktop_config.json</span> (Windows <b>%APPDATA%\\Claude</b>, macOS <b>~/Library/Application Support/Claude</b>), then restart Claude.</div>
         <div class="actions">
           <button class="btn ghost sm" data-copy="claude"><span class="cg-t">Copy config</span></button>
           <button class="btn primary sm" data-ag-path="yes">Use Claude</button>
@@ -1049,7 +1049,7 @@ function agentSetupModal(){
       </div>
       <div class="setupcard">
         <h4>Codex CLI</h4>
-        <div class="desc">Same server, same tools — registered in Codex instead of Claude.</div>
+        <div class="desc">Same server, same tools, registered in Codex instead of Claude.</div>
         <pre class="promptbox cfgpre">${esc(codexMcpConfig())}</pre>
         <div class="desc">Append to <span class="kbd">~/.codex/config.toml</span>, or run the one-liner:</div>
         <pre class="promptbox cfgpre">${esc(codexMcpCli())}</pre>
@@ -1072,8 +1072,8 @@ function agentSetupModal(){
     closeModal();
     setAgent(b.dataset.agPath);
     toast(b.dataset.agPath === 'no'
-      ? 'Offline mode — question bank + standard explanations'
-      : 'AI mode on — both configs live in Settings → Local AI');
+      ? 'Offline mode: question bank + standard explanations'
+      : 'AI mode on: both configs live in Settings → Local AI');
   });
 }
 
@@ -1090,9 +1090,9 @@ function viewSettings(){
     </div>
     <div class="setgrid">
       <div class="card wide">
-        <h3>Local AI — MCP setup</h3>
+        <h3>Local AI: MCP setup</h3>
         <div class="setrow">
-          <div><b>Agent mode</b><div class="desc">Claude features (photo tests, research, AI explanations) show when you answer yes — or when an agent has used the platform in the last 24h.</div></div>
+          <div><b>Agent mode</b><div class="desc">Claude features (photo tests, research, AI explanations) show when you answer yes, or when an agent has used the platform in the last 24h.</div></div>
           <div class="seg" id="seg-agent">
             <button data-ag="no" class="${AGENT === 'no' ? 'on' : ''}">Offline</button>
             <button data-ag="yes" class="${AGENT !== 'no' ? 'on' : ''}">Claude</button>
@@ -1101,7 +1101,7 @@ function viewSettings(){
         <div class="cfggrid">
           <div class="cfgblock">
             <div class="cfgh"><b>Claude Desktop</b><button class="btn ghost sm" data-copy="claude"><span class="cg-t">Copy config</span></button></div>
-            <div class="desc">Merge into the <b>mcpServers</b> block of <span class="kbd">claude_desktop_config.json</span> — Windows <b>%APPDATA%\\Claude</b>, macOS <b>~/Library/Application Support/Claude</b> — then restart Claude.</div>
+            <div class="desc">Merge into the <b>mcpServers</b> block of <span class="kbd">claude_desktop_config.json</span> (Windows <b>%APPDATA%\\Claude</b>, macOS <b>~/Library/Application Support/Claude</b>), then restart Claude.</div>
             <pre class="promptbox cfgpre">${esc(claudeMcpConfig())}</pre>
           </div>
           <div class="cfgblock">
@@ -1127,7 +1127,7 @@ function viewSettings(){
           </div>
         </div>
         <div class="setrow">
-          <div><b>Accent color</b><div class="desc">Applied everywhere — buttons, graphs, the logo.</div></div>
+          <div><b>Accent color</b><div class="desc">Applied everywhere: buttons, graphs, the logo.</div></div>
           <div class="swatches" id="swatches">
             ${ACCENTS.map(name => `<button class="swatch ${accentName === name ? 'on' : ''}" data-a="${name}" title="${name}"><i style="background:var(--sw-${name})"></i></button>`).join('')}
           </div>
@@ -1148,17 +1148,17 @@ function viewSettings(){
         <div class="actions">
           <button class="btn ghost sm" id="export-data">⬇ Export JSON backup</button>
         </div>
-        <div class="set-note">Everything is plain JSON in <b>math-test-platform/data/</b> — copy the folder to move the whole install to another drive.</div>
+        <div class="set-note">Everything is plain JSON in <b>math-test-platform/data/</b>. Copy the folder to move the whole install to another drive.</div>
       </div>
       <div class="card">
         <h3>About</h3>
         <div class="about-note">
-          <b>Studybench</b> v1.3 — a local-first study platform.<br>
+          <b>Studybench</b> v1.3, a local-first study platform.<br>
           Run it with <span class="kbd">start.bat</span> (Windows), <span class="kbd">./start.sh</span> (Linux/macOS)
           or <span class="kbd">python server.py</span>.
           The <b>math-platform</b> MCP server (registered in Claude's config) lets Claude add
           knowledge cards, author tests from any material, research topics, and build
-          flashcard decks — everything lands here. Offline, the
+          flashcard decks, and everything lands here. Offline, the
           <b>${BANK.length} question confirmed bank</b> covers you.
         </div>
       </div>

@@ -1,5 +1,5 @@
 /* =====================================================================
-   Question generators — each returns { category, prompt, correct, others[], explanation[], graph? }
+   Question generators: each returns { category, prompt, correct, others[], explanation[], graph? }
    ===================================================================== */
 
 /* ---------- Graphing & Transformations ---------- */
@@ -11,7 +11,7 @@ function gVertex(){
     others: [`(${nf(-h)}, ${nf(k)})`, `(${nf(h)}, ${nf(-k)})`, `(${nf(-h)}, ${nf(-k)})`],
     explanation: [
       `The equation is in vertex form  y = a(x − h)² + k  with h = ${h} and k = ${k}.`,
-      `The vertex is the point (h, k) — the h and k values appear with opposite and same signs respectively inside the parentheses.`,
+      `The vertex is the point (h, k): the h and k values appear with opposite and same signs respectively inside the parentheses.`,
       `So the vertex is (${nf(h)}, ${nf(k)}).`
     ]
   };
@@ -39,7 +39,7 @@ function gEquation(){
     others: [vertexForm(-a, h, k), vertexForm(a, -h, k), vertexForm(a, h, -k)],
     graph: { a, h, k },
     explanation: [
-      `The parabola opens ${a > 0 ? 'upward, so a > 0' : 'downward, so a < 0'} — it is ${Math.abs(a) > 1 ? 'narrower than y = x², so |a| > 1' : 'the standard width, so a = ±1'}. This gives a = ${a}.`,
+      `The parabola opens ${a > 0 ? 'upward, so a > 0' : 'downward, so a < 0'}, and it is ${Math.abs(a) > 1 ? 'narrower than y = x², so |a| > 1' : 'the standard width, so a = ±1'}. This gives a = ${a}.`,
       `The vertex (yellow dot) is at (${nf(h)}, ${nf(k)}), so the equation uses (x ${h > 0 ? MIN : '+'} ${Math.abs(h)})².`,
       `The parabola is shifted ${k > 0 ? 'up' : 'down'} ${Math.abs(k)}, giving the constant ${k > 0 ? '+' : MIN} ${Math.abs(k)}.`,
       `Putting it together:  y = ${co(a)}(x ${h > 0 ? MIN : '+'} ${Math.abs(h)})² ${k > 0 ? '+' : MIN} ${Math.abs(k)}.`
@@ -209,7 +209,7 @@ function qConjugateProduct(){
     correct: String(a * a + b * b),
     others: [String(a * a - b * b), String(a * a), String(2 * a * b)],
     explanation: [
-      `The conjugate of ${cpx(a, b)} is ${cpx(a, -b)} — flip the sign of the imaginary part.`,
+      `The conjugate of ${cpx(a, b)} is ${cpx(a, -b)}. Flip the sign of the imaginary part.`,
       `(a + bi)(a − bi) = a² − (bi)² = a² − b²i² = a² + b²  (since i² = ${MIN}1).`,
       `${a}² + ${b}² = ${a * a} + ${b * b} = ${a * a + b * b}.  The product is always a real number.`
     ]
@@ -394,7 +394,7 @@ function qRatAddSub(){
     explanation: [
       `The denominators already match (x ${MIN} ${k}), so combine the numerators over that single denominator.`,
       sub
-        ? `Subtracting: (${xs(A)}) − (${xs(B)}) — the x terms cancel and the constants combine to ${nf(top)}.`
+        ? `Subtracting: (${xs(A)}) − (${xs(B)}), the x terms cancel and the constants combine to ${nf(top)}.`
         : `Adding: the x terms combine to x, and the constants ${nf(A)} + ${nf(B)} = ${nf(top)}.`,
       `Result:  (${xs(top)}) / (x ${MIN} ${k}).  The denominator does NOT change when adding or subtracting fractions.`
     ]
@@ -423,7 +423,7 @@ function qRestriction(){
     explanation: [
       `Restrictions come from the denominator:  x² ${MIN} ${a * a} ≠ 0.`,
       `Factor:  (x ${MIN} ${a})(x + ${a}) ≠ 0.`,
-      `So x ≠ ${a} and x ≠ ${MIN}${a} — even though (x + ${a}) cancels, the restriction remains.`
+      `So x ≠ ${a} and x ≠ ${MIN}${a}: even though (x + ${a}) cancels, the restriction remains.`
     ]
   };
 }
@@ -627,7 +627,7 @@ function normalizeQuestions(raw){
   });
 }
 
-/* Similar-question lookup — powers "I don't understand" practice mode. */
+/* Similar-question lookup: powers "I don't understand" practice mode. */
 let _catFam = null;
 function familyFor(q){
   if (Number.isInteger(q.family) && FAM[q.family]) return FAM[q.family][1];
@@ -644,7 +644,7 @@ function makeSimilar(q){
   catch { return null; }
 }
 
-/* Graph/parabola questions lead every set — they anchor the exam the way the
+/* Graph/parabola questions lead every set: they anchor the exam the way the
    semester reviews order them. Stable partition: relative order survives. */
 let _graphFams = null;
 function graphFams(){
@@ -667,12 +667,12 @@ function graphFirst(arr){
   return arr.filter(isGraphQ).concat(arr.filter(q => !isGraphQ(q)));
 }
 
-/* Fresh-set rotation — every open of a test redraws it with new numbers: each
+/* Fresh-set rotation. Every open of a test redraws it with new numbers: each
    saved question is a slot, resolved to the generator that owns its question
    type and refilled with a freshly generated question from it (confirmed-bank
    pick as fallback). Order and question types are preserved; slots no
    generator owns stay verbatim. */
-/* Boilerplate shared by every prompt template — excluded from slot-to-family
+/* Boilerplate shared by every prompt template, excluded from slot-to-family
    scoring so distinctive words decide which generator owns a slot. */
 const FAM_STOP = new Set(('the of and or to in on for what which are is was were be been this that these those it its as at from with into then them they we you your all any each how why when where state').split(' '));
 let _famProbe = null;
@@ -689,7 +689,7 @@ function famProbe(){
 }
 /* Saved tests word their prompts differently from the bank templates ("find
    the sum" vs "combine"), so slot matching stems to a 6-letter prefix and
-   counts synonym hits triple — a paraphrase of one template should outrank
+   counts synonym hits triple: a paraphrase of one template should outrank
    two coincidental shared words. */
 const FAM_SYNS = { sum:'combine', difference:'combine', quotient:'multiply', dividing:'divide',
   translating:'transform', translated:'transform', reflecting:'transform', reflected:'transform', shifted:'transform' };
