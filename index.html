@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en" data-accent="indigo" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Studybench</title>
+<meta name="description" content="Studybench — a local-first study platform: knowledge library, tests of any length, flashcards, photo material, and Claude-powered research.">
+<meta name="theme-color" content="#FAF9F5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16161B" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<script>
+(function(){try{
+  document.documentElement.dataset.theme = localStorage.getItem('sb-theme') === 'dark' ? 'dark' : 'light';
+  document.documentElement.dataset.accent = localStorage.getItem('sb-accent') || 'indigo';
+}catch(e){}})();
+</script>
+<!--
+  Studybench — local multi-test study platform.
+
+  Files (portable — the folder is the install):
+    index.html             this shell (markup + boot order)
+    styles.css             all styling
+    js/util.js             helpers, canvas graphs, theme
+    js/generators.js       32 question generators + topic matching
+    js/core.js             API layer, router, modals, prompt templates
+    js/views.js            every view (home, library, tests, player, results,
+                           flashcards, archive, settings) + learn mode
+    js/app.js              boot wiring
+    server.py              local server + JSON API (data/ lives beside it)
+    math_platform_mcp.py   MCP server for Claude Desktop (writes the same data/)
+    bank.json              confirmed question bank (built by --buildbank)
+    start.bat / start.sh   Windows / Linux-macOS launchers
+    data/                  library.json · tests.json · flashcards.json · media/
+                           .ai_seen.json (MCP heartbeat → AI-mode detection)
+
+  Question schema (shared with the MCP server):
+    { id, category, prompt, options[4], correctIndex, explanation[steps],
+      graph?: {a,h,k}, family?: int }
+    graph renders y = a(x-h)^2 + k; family indexes the generator that made
+    the question (powers "I don't understand" similar-problem practice).
+-->
+<link rel="stylesheet" href="styles.css?v=20261209r">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="shell">
+  <aside class="rail">
+    <div class="brand">
+      <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
+        <rect x="1" y="1" width="30" height="30" rx="9" fill="var(--accent)"/>
+        <path d="M15.4 21.4 C13 19.9 9.9 19.6 6.8 20.4 L6.8 26.4 C9.9 25.6 13 25.9 15.4 27.2 Z" fill="#fff" opacity=".95"/>
+        <path d="M16.6 21.4 C19 19.9 22.1 19.6 25.2 20.4 L25.2 26.4 C22.1 25.6 19 25.9 16.6 27.2 Z" fill="#fff" opacity=".95"/>
+        <path d="M5.8 14.4 L9 15.7 L14.4 5.9 H26.2" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".95"/>
+        <path d="M7 5.1 L7.75 6.55 L9.2 7.3 L7.75 8.05 L7 9.5 L6.25 8.05 L4.8 7.3 L6.25 6.55 Z" fill="#fff"/>
+      </svg>
+      <span class="brand-t">Studybench</span>
+    </div>
+    <nav id="nav">
+      <div class="rail-over">Study</div>
+      <button class="nav-btn" data-nav="home"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg><span class="nav-t">Home</span></button>
+      <button class="nav-btn" data-nav="tests"><svg viewBox="0 0 24 24"><path d="M9 5h10M9 12h10M9 19h10"/><path d="m4 5 1 1 2-2M4 12l1 1 2-2M4 19l1 1 2-2"/></svg><span class="nav-t">Tests</span><span class="n" id="nav-tests-n"></span></button>
+      <button class="nav-btn" data-nav="flashcards"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="13" rx="2.5"/><path d="M8 3h11a2.5 2.5 0 0 1 2.5 2.5V18"/></svg><span class="nav-t">Flashcards</span><span class="n" id="nav-fc-n"></span></button>
+      <div class="rail-over">Library</div>
+      <button class="nav-btn" data-nav="library"><svg viewBox="0 0 24 24"><path d="M4 4h6a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4zM20 4h-6a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h6z"/></svg><span class="nav-t">Library</span><span class="n" id="nav-lib-n"></span></button>
+      <button class="nav-btn" data-nav="archive"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19V9M10 13h4"/></svg><span class="nav-t">Archive</span></button>
+      <button class="nav-btn" data-nav="settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.55-1 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34h.01a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55h.01a1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87v.01a1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.55 1z"/></svg><span class="nav-t">Settings</span></button>
+    </nav>
+    <button class="rail-toggle" id="rail-toggle" title="Collapse sidebar" aria-label="Toggle sidebar"><svg viewBox="0 0 24 24"><path d="m14 6-6 6 6 6M20 6l-6 6 6 6"/></svg></button>
+    <button class="nav-btn" id="theme-toggle" title="Toggle light/dark">
+      <svg viewBox="0 0 24 24"><path d="M20.4 13.2A8.5 8.5 0 1 1 10.8 3.6a6.8 6.8 0 0 0 9.6 9.6z"/></svg><span class="nav-t" id="theme-toggle-l">Dark mode</span>
+    </button>
+    <div class="rail-claude">
+      <div class="t">Ask Claude</div>
+      <div class="d">Paste material into Claude and ask for a test — it lands here automatically via the MCP server.</div>
+      <button class="btn ghost sm" id="copy-generic"><svg class="ic ic-copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><svg class="ic ic-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span class="cg-t">Copy starter prompt</span></button>
+    </div>
+  </aside>
+  <main class="content" id="main"><div id="view" class="viewfade">
+    <div class="skeleton">
+      <div class="sk-line w60"></div>
+      <div class="sk-line w40"></div>
+      <div class="sk-cards"><div class="sk-card"></div><div class="sk-card"></div><div class="sk-card"></div></div>
+    </div>
+  </div></main>
+</div>
+<div id="modal-root"></div>
+<div id="toast" class="toast" hidden></div>
+
+<script src="js/util.js?v=20261209r"></script>
+<script src="js/generators.js?v=20261209r"></script>
+<script src="js/core.js?v=20261209r"></script>
+<script src="js/views.js?v=20261209r"></script>
+<script src="js/app.js?v=20261209r"></script>
+</body>
+</html>

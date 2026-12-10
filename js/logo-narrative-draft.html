@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Logo drafts — narrative lens</title>
+<style>
+  body{background:#FAF9F5; font-family:Georgia,serif; padding:40px; color:#1E1F24;}
+  h2{font-size:1rem; margin:34px 0 14px; font-weight:600;}
+  .row{display:flex; gap:38px; flex-wrap:wrap; align-items:flex-end;}
+  .cell{text-align:center;}
+  .cell .cap{font-size:.72rem; color:#8B8E99; margin-top:8px; font-family:system-ui,sans-serif;}
+  .dark{background:#16161B; padding:26px 22px; border-radius:16px; margin-top:30px;}
+  .dark .cap{color:#787A86;}
+  svg{display:block;}
+  .brandrow{display:flex; align-items:center; gap:44px; margin-top:34px; flex-wrap:wrap;}
+  .wm{display:flex; align-items:center; gap:10px; font-family:Georgia,serif; font-size:1.25rem;}
+</style>
+</head>
+<body>
+<h2>Narrative lens — flat tiles @ 96 / 48 / 28 / 16</h2>
+<div class="row" id="light"></div>
+<div class="dark"><div class="row" id="dark"></div></div>
+
+<h2>In the wordmark (28px)</h2>
+<div class="brandrow" id="wm"></div>
+
+<script>
+const TILE = c => `<rect x="1" y="1" width="30" height="30" rx="9" fill="${c}"/>`;
+
+// Shared sparkle: 4-point concave star via quadratics (house ✦, curved version)
+const SPARK = (cx, cy, ry, rx) =>
+  `M${cx} ${cy-ry} Q${cx} ${cy} ${cx+rx} ${cy} Q${cx} ${cy} ${cx} ${cy+ry} Q${cx} ${cy} ${cx-rx} ${cy} Q${cx} ${cy} ${cx} ${cy-ry} Z`;
+
+const S = `stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"`;
+
+const V = {
+  // N1 — Stair + spark: three rising steps, a spark caught above the last one. Tile: indigo
+  n1: id => TILE('#5147E8')
+    + `<path d="M8 24.6 H12.7 V19.8 H17.3 V15.1 H20.4" ${S}/>`
+    + `<path d="${SPARK(24.2, 8.3, 3.6, 2.8)}" fill="#fff"/>`,
+  // N2 — Arc + spark: bold rising arc over a quiet ground line, spark at the crest. Tile: terracotta
+  n2: id => TILE('#C2571B')
+    + `<path d="M7.3 24.6 C11 20.5 18.6 17.9 21.5 12.4" ${S}/>`
+    + `<path d="M7.3 27 H24.7" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".5" fill="none"/>`
+    + `<path d="${SPARK(25.2, 9.2, 3.8, 2.6)}" fill="#fff"/>`,
+  // N3 — Book + sprout: an open book with a growing curve rising from its spine. Tile: teal
+  n3: id => TILE('#0D8577')
+    + `<path d="M5.9 18.2 C9.3 16.5 13 17.6 16 22.7 C19 17.6 22.7 16.5 26.1 18.2" ${S}/>`
+    + `<path d="M16 21.7 V25.9" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".55" fill="none"/>`
+    + `<path d="M16 23.2 C18.4 20.6 20.3 17.4 20.6 13.2" ${S}/>`
+    + `<path d="${SPARK(23.2, 8.8, 3.5, 2.5)}" fill="#fff"/>`,
+};
+
+for (const [k, fn] of Object.entries(V)) {
+  for (const size of [96, 48, 28, 16]) {
+    const cell = document.createElement('div');
+    cell.className = 'cell';
+    cell.innerHTML = `<svg viewBox="0 0 32 32" width="${size}" height="${size}">${fn(k)}</svg><div class="cap">${k} · ${size}</div>`;
+    document.getElementById('light').appendChild(cell);
+  }
+}
+for (const [k, fn] of Object.entries(V)) {
+  for (const size of [96, 48, 28, 16]) {
+    const cell = document.createElement('div');
+    cell.className = 'cell';
+    cell.innerHTML = `<svg viewBox="0 0 32 32" width="${size}" height="${size}">${fn(k)}</svg><div class="cap">${k} · ${size}</div>`;
+    document.getElementById('dark').appendChild(cell);
+  }
+}
+for (const [k, fn] of Object.entries(V)) {
+  const w = document.createElement('div');
+  w.className = 'wm';
+  w.innerHTML = `<svg viewBox="0 0 32 32" width="28" height="28">${fn(k)}</svg>Studybench <span style="color:#8B8E99;font-family:system-ui;font-size:.7rem">${k}</span>`;
+  document.getElementById('wm').appendChild(w);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,169 @@
+'use strict';
+/* =====================================================================
+   Utilities
+   ===================================================================== */
+const $ = s => document.querySelector(s);
+const rnd = (lo, hi) => Math.floor(Math.random() * (hi - lo + 1)) + lo;
+const pick = a => a[rnd(0, a.length - 1)];
+function shuffle(a){ for (let i = a.length - 1; i > 0; i--){ const j = rnd(0, i); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+const nzr = (lo, hi) => { let v = rnd(lo, hi); while (v === 0) v = rnd(lo, hi); return v; };
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const MIN = '−';
+const nf = v => String(v).replace('-', MIN);
+const co = n => (n === 1 ? '' : (n === -1 ? MIN : nf(n)));
+function expr(terms){
+  let out = '', first = true;
+  for (const [c, v] of terms){
+    if (c === 0) continue;
+    const mag = Math.abs(c), cs = (v && mag === 1) ? '' : String(mag);
+    if (first){ out += (c < 0 ? MIN : '') + cs + v; first = false; }
+    else out += (c < 0 ? ' ' + MIN + ' ' : ' + ') + cs + v;
+  }
+  return first ? '0' : out;
+}
+const poly = (a, b, c) => expr([[a, 'x²'], [b, 'x'], [c, '']]);
+const cpx = (re, im) => {
+  if (im === 0) return nf(re);
+  const mag = Math.abs(im), ri = (mag === 1) ? '' : String(mag);
+  if (re === 0) return (im < 0 ? MIN : '') + ri + 'i';
+  return nf(re) + (im < 0 ? ' ' + MIN + ' ' : ' + ') + ri + 'i';
+};
+const inner = h => (h === 0 ? 'x' : `x ${h > 0 ? MIN : '+'} ${Math.abs(h)}`);
+const vertexForm = (a, h, k) => `y = ${co(a)}(${inner(h)})²` + (k === 0 ? '' : ` ${k > 0 ? '+' : MIN} ${Math.abs(k)}`);
+const sols = (p, q) => `x = ${nf(p)} or x = ${nf(q)}`;
+const pairKey = (p, q) => [p, q].sort((x, y) => x - y).join(',');
+
+function mc(g){
+  const uniq = [];
+  const push = s => { s = String(s); if (!uniq.includes(s)) uniq.push(s); };
+  push(g.correct);
+  g.others.forEach(push);
+  while (uniq.length < 4) uniq.push(uniq.length === 3 ? 'Cannot be determined' : 'None of these');
+  const opts = shuffle(uniq.slice(0, 4));
+  return {
+    category: g.category, prompt: g.prompt, options: opts,
+    correctIndex: opts.indexOf(String(g.correct)),
+    explanation: g.explanation, graph: g.graph || null
+  };
+}
+
+/* =====================================================================
+   Graph rendering (canvas, light theme)
+   ===================================================================== */
+const cssVar = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+
+/* =====================================================================
+   Theme (light/dark/system + accent) — persisted in localStorage
+   ===================================================================== */
+let themePref = 'light', accentName = 'indigo';
+try {
+  themePref = localStorage.getItem('sb-theme') || 'light';
+  accentName = localStorage.getItem('sb-accent') || 'indigo';
+} catch {}
+function applyTheme(){
+  const eff = themePref === 'system' ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : themePref;
+  document.documentElement.dataset.theme = eff;
+  document.documentElement.dataset.accent = accentName;
+  const l = $('#theme-toggle-l');
+  if (l) l.textContent = eff === 'dark' ? 'Light mode' : 'Dark mode';
+}
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { if (themePref === 'system') applyTheme(); });
+
+function drawParabola(canvas, a, h, k){
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+  const xmin = -10, xmax = 10, ymin = -10, ymax = 10;
+  const X = x => (x - xmin) / (xmax - xmin) * W;
+  const Y = y => H - (y - ymin) / (ymax - ymin) * H;
+  const minor = cssVar('--track') || '#EFEDE5', major = cssVar('--line2') || '#E2DFD4';
+  const accent = cssVar('--accent') || '#5147E8';
+  ctx.fillStyle = cssVar('--sunken') || '#FCFBF8'; ctx.fillRect(0, 0, W, H);
+  ctx.lineWidth = 1;
+  for (let g = xmin; g <= xmax; g++){
+    ctx.strokeStyle = (g % 5 === 0) ? major : minor;
+    ctx.beginPath(); ctx.moveTo(X(g), 0); ctx.lineTo(X(g), H); ctx.stroke();
+  }
+  for (let g = ymin; g <= ymax; g++){
+    ctx.strokeStyle = (g % 5 === 0) ? major : minor;
+    ctx.beginPath(); ctx.moveTo(0, Y(g)); ctx.lineTo(W, Y(g)); ctx.stroke();
+  }
+  ctx.strokeStyle = major; ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.moveTo(X(0), 0); ctx.lineTo(X(0), H); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(0, Y(0)); ctx.lineTo(W, Y(0)); ctx.stroke();
+  ctx.fillStyle = cssVar('--faint') || '#A5A193'; ctx.font = '11px Segoe UI, sans-serif';
+  for (const t of [-10, -5, 5, 10]){
+    ctx.fillText(String(t), X(t) + 2, Y(0) + 13);
+    ctx.fillText(String(t), X(0) + 4, Y(t) - 3);
+  }
+  ctx.strokeStyle = accent; ctx.globalAlpha = .4;
+  ctx.setLineDash([5, 5]);
+  ctx.beginPath(); ctx.moveTo(X(h), 0); ctx.lineTo(X(h), H); ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.globalAlpha = 1;
+  ctx.strokeStyle = accent; ctx.lineWidth = 2.5;
+  ctx.beginPath();
+  let started = false;
+  for (let px = 0; px <= W; px++){
+    const x = xmin + (px / W) * (xmax - xmin);
+    const y = a * (x - h) * (x - h) + k;
+    if (y < ymin - 5 || y > ymax + 5){ started = false; continue; }
+    if (!started){ ctx.moveTo(px, Y(y)); started = true; } else ctx.lineTo(px, Y(y));
+  }
+  ctx.stroke();
+  ctx.fillStyle = cssVar('--vertex') || '#E8A13C';
+  ctx.beginPath(); ctx.arc(X(h), Y(k), 4.5, 0, Math.PI * 2); ctx.fill();
+}
+
+/* ---- math typography ----
+   KaTeX-flavored typesetting without the dependency: real superscripts,
+   true minus signs (not hyphens), italic single-letter variables. Applied at
+   render time to prompts, options, and explanation steps. */
+/* ---- graph derivation ----
+   Parabola questions carry their picture in the text: vertex form
+   y = a(x − h)² + k or standard form y = ax² + bx + c. graphFor prefers the
+   stored graph object, then parses the equation out of the prompt and the
+   correct option, so any equation-bearing question can be plotted. */
+function parseVertexEq(raw){
+  const n = String(raw).replace(/−/g, '-').replace(/\^2/g, '²').replace(/\s+/g, ' ');
+  const num = s => { const v = parseFloat(s); return isFinite(v) ? v : 0; };
+  const coef = s => {
+    if (!s || s === '+') return 1;
+    const v = parseFloat(s.replace(/[^0-9.]/g, ''));
+    const mag = isFinite(v) && v ? v : 1;
+    return s[0] === '-' ? -mag : mag;
+  };
+  let m = n.match(/y\s*=\s*(\+?-?\d*\.?\d*)\s*\(x\s*([+-])\s*(\d*\.?\d*)\s*\)²(?:\s*([+-])\s*(\d*\.?\d*))?/);
+  if (m){
+    const a = coef(m[1]);
+    if (a) return { a, h: m[2] === '-' ? num(m[3]) : -num(m[3]), k: m[4] ? (m[4] === '-' ? -num(m[5]) : num(m[5])) : 0 };
+  }
+  m = n.match(/y\s*=\s*(\+?-?\d*\.?\d*)\s*x²\s*(?:([+-])\s*(\d*\.?\d*)\s*x)?\s*(?:([+-])\s*(\d*\.?\d*))?\s*(?=[.?,;:]|$)/);
+  if (m){
+    const a = coef(m[1]);
+    if (!a) return null;
+    const b = m[2] ? (m[2] === '-' ? -num(m[3]) : num(m[3])) : 0;
+    const c = m[4] ? (m[4] === '-' ? -num(m[5]) : num(m[5])) : 0;
+    return { a, h: -b / (2 * a), k: c - b * b / (4 * a) };
+  }
+  return null;
+}
+function graphFor(q){
+  if (!q) return null;
+  if (q.graph && Number.isFinite(q.graph.a)) return q.graph;
+  const texts = [q.prompt, q.options && q.options[q.correctIndex], q.options || []].flat().filter(t => typeof t === 'string' && t);
+  for (const t of texts){ const g = parseVertexEq(t); if (g) return g; }
+  return null;
+}
+
+const MVAR = new Set('x y a b c h k m n p q r s t u v'.split(' '));
+function mathHTML(raw){
+  let s = esc(String(raw));
+  s = s.replace(/\*\*\s*([23])\b/g, '^$1');
+  s = s.replace(/\^\s*([23])\b/g, '<sup>$1</sup>');
+  s = s.replace(/(^|[\s(=+−[])-(?=[\s\d(])/g, '$1−');
+  s = s.replace(/([\w)])-([\w(])/g, (m, a, b) => (/\d/.test(a + b) ? a + '−' + b : m));
+  s = s.replace(/\b([a-zA-Z])\b/g, m => MVAR.has(m) ? '<em>' + m + '</em>' : m);
+  return s;
+}
+

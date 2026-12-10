@@ -1,0 +1,862 @@
+[
+  {
+    "id": 1,
+    "title": "Semester 1 Practice Exam — End of Semester College Prep Review",
+    "knowledgeIds": [
+      1
+    ],
+    "numQuestions": 50,
+    "source": "claude",
+    "archived": false,
+    "createdAt": "2026-12-10T01:31:40+00:00",
+    "questions": [
+      {
+        "category": "Graphing Quadratics",
+        "prompt": "For questions 1–4, consider the graph of the parabola with vertex (1, −4) that opens upward.  What is the axis of symmetry?",
+        "options": [
+          "x = −1",
+          "x = 1",
+          "x = −4",
+          "y = −1"
+        ],
+        "correctIndex": 1,
+        "explanation": [
+          "The axis of symmetry is the vertical line through the vertex.",
+          "The graph shows the vertex at (1, −4), so the axis of symmetry is x = 1."
+        ],
+        "graph": {
+          "a": 1,
+          "h": 1,
+          "k": -4
+        },
+        "id": 1
+      },
+      {
+        "category": "Graphing Quadratics",
+        "prompt": "Which statement correctly describes the vertex of the graph?",
+        "options": [
+          "(−1, −4), maximum",
+          "(−4, 1), minimum",
+          "(1, −4), minimum",
+          "(1, −4), maximum"
+        ],
+        "correctIndex": 2,
+        "explanation": [
+          "The parabola opens upward, so the vertex is its lowest point — a minimum.",
+          "The vertex is the point (1, −4): x-coordinate 1, y-coordinate −4."
+        ],
+        "graph": {
+          "a": 1,
+          "h": 1,
+          "k": -4
+        },
+        "id": 2
+      },
+      {
+        "category": "Graphing Quadratics",
+        "prompt": "What are the correct domain and range of this function?",
+        "options": [
+          "Domain: x ≥ −1; Range: y ≥ −4",
+          "Domain: x ≥ −4; Range: all y",
+          "Domain: all reals; Range: y ≥ −4",
+          "Domain: all reals; Range: y ≥ −1"
+        ],
+        "correctIndex": 2,
+        "explanation": [
+          "A parabola extends left and right forever, so the domain is all real numbers.",
+          "The lowest y-value is the vertex height −4 and the arms rise forever, so the range is y ≥ −4."
+        ],
+        "graph": {
+          "a": 1,
+          "h": 1,
+          "k": -4
+        },
+        "id": 3
+      },
+      {
+        "category": "Graphing Quadratics",
+        "prompt": "Identify the equation for the graph.",
+        "options": [
+          "y = x² − 2x − 3",
+          "y = x² + 2x − 3",
+          "y = x² + 2x + 3",
+          "y = −x² − 2x + 3"
+        ],
+        "correctIndex": 0,
+        "explanation": [
+          "The vertex (1, −4) gives vertex form y = (x − 1)² − 4.",
+          "Expanding: y = x² − 2x + 1 − 4 = x² − 2x − 3."
+        ],
+        "graph": {
+          "a": 1,
+          "h": 1,
+          "k": -4
+        },
+        "id": 4
+      },
+      {
+        "category": "Transformations",
+        "prompt": "The function y = x² has been transformed by translating it 4 units to the right and 1 unit down. Which of the following equations represents the new function?",
+        "options": [
+          "y = (x + 4)² + 1",
+          "y = (x − 4)² + 1",
+          "y = (x + 4)² − 1",
+          "y = (x − 4)² − 1"
+        ],
+        "correctIndex": 3,
+        "explanation": [
+          "Shifting right 4 units replaces x with (x − 4).",
+          "Shifting down 1 unit subtracts 1 from the output.",
+          "New function: y = (x − 4)² − 1."
+        ],
+        "id": 5
+      },
+      {
+        "category": "Transformations",
+        "prompt": "The function y = x² has been transformed by reflecting it over the x-axis, translating it 1 unit to the right, and then 7 units down. Which of the following equations represents the new function?",
+        "options": [
+          "y = −(x + 1)² − 7",
+          "y = −(x − 1)² − 7",
+          "y = −(x − 1)² + 7",
+          "y = (x − 1)² − 7"
+        ],
+        "correctIndex": 1,
+        "explanation": [
+          "Reflect over the x-axis: y = −x².",
+          "Translate right 1 unit: y = −(x − 1)².",
+          "Translate down 7 units: y = −(x − 1)² − 7."
+        ],
+        "id": 6
+      },
+      {
+        "category": "Factoring",
+        "prompt": "Which of the following is the factored form of the quadratic expression x² − 3x − 28?",
+        "options": [
+          "(x − 7)(x + 4)",
+          "(x + 7)(x − 4)",
+          "(x − 7)(x − 4)",
+          "(x − 14)(x + 2)"
+        ],
+        "correctIndex": 0,
+        "explanation": [
+          "Need two numbers with product −28 and sum −3: they are −7 and +4.",
+          "Check: (x − 7)(x + 4) = x² − 3x − 28."
+        ],
+        "id": 7
+      },
+      {
+        "category": "Factoring",
+        "prompt": "What is the factored form of the expression x² + x − 56?",
+        "options": [
+          "(x + 14)(x − 4)",
+          "(x + 8)(x + 7)",
+          "(x + 8)(x − 7)",
+          "(x − 8)(x + 7)"
+        ],
+        "correctIndex": 2,
+        "explanation": [
+          "Need two numbers with product −56 and sum +1: they are +8 and −7.",
+          "Check: (x + 8)(x − 7) = x² + x − 56."
+        ],
+        "id": 8
+      },
+      {
+        "category": "Solving Quadratics",
+        "prompt": "Solve for x by factoring: x² + 8x + 15 = 0",
+        "options": [
+          "{3, −5}",
+          "{3, 5}",
+          "{−3, 5}",
+          "{−3, −5}"
+        ],
+        "correctIndex": 0,
+        "explanation": [
+          "Factor: x² + 8x + 15 = (x + 3)(x + 5).",
+          "Set each factor to zero: x = −3 or x = −5."
+        ],
+        "id": 9
+      },
+      {
+        "category": "Solving Quadratics",
+        "prompt": "Solve for x by factoring: x² − 10x + 21 = 0",
+        "options": [
+          "{−3, −7}",
+          "{3, −7}",
+          "{−3, 7}",
+          "{3, 7}"
+        ],
+        "correctIndex": 3,
+        "explanation": [
+          "Factor: x² − 10x + 21 = (x − 3)(x − 7).",
+          "Set each factor to zero: x = 3 or x = 7."
+        ],
+        "id": 10
+      },
+      {
+        "category": "Solving Quadratics",
+        "prompt": "Solve for x by factoring: 3x² + 18x − 8 = 0",
+        "options": [
+          "{3/2, −4}",
+          "{(9 ± √105)/3}",
+          "{(−9 ± √105)/3}",
+          "{−3/2, 4}"
+        ],
+        "correctIndex": 2,
+        "explanation": [
+          "Quadratic formula with a = 3, b = 18, c = −8.",
+          "Discriminant: 18² − 4(3)(−8) = 324 + 96 = 420.",
+          "x = (−18 ± 2√105)/6 = (−9 ± √105)/3."
+        ],
+        "id": 11
+      },
+      {
+        "category": "Solving Quadratics",
+        "prompt": "Solve for x by taking square roots: (x − 5)² = 9",
+        "options": [
+          "{5}",
+          "{−8, −2}",
+          "{8, 2}",
+          "{2, 8}"
+        ],
+        "correctIndex": 3,
+        "explanation": [
+          "Take the square root of both sides: x − 5 = ±3.",
+          "x = 5 + 3 = 8 or x = 5 − 3 = 2."
+        ],
+        "id": 12
+      },
+      {
+        "category": "Solving Quadratics",
+        "prompt": "Solve for x by taking square roots: 2(x + 1)² = 72",
+        "options": [
+          "{6, −6}",
+          "{11, −13}",
+          "{5, −7}",
+          "{7, −5}"
+        ],
+        "correctIndex": 2,
+        "explanation": [
+          "Divide by 2: (x + 1)² = 36.",
+          "x + 1 = ±6, so x = 5 or x = −7."
+        ],
+        "id": 13
+      },
+      {
+        "category": "Solving Quadratics",
+        "prompt": "Solve for x by completing the square: x² + 8x − 5 = 0",
+        "options": [
+          "{−4 ± √21}",
+          "{−4 ± 21}",
+          "{−4 ± √5}",
+          "{−4 ± 5}"
+        ],
+        "correctIndex": 0,
+        "explanation": [
+          "Move the constant: x² + 8x = 5. Add (8/2)² = 16 to both sides.",
+          "(x + 4)² = 21, so x + 4 = ±√21.",
+          "x = −4 ± √21."
+        ],
+        "id": 14
+      },
+      {
+        "category": "Solving Quadratics",
+        "prompt": "Solve for x by completing the square: x² − 6x + 2 = 0",
+        "options": [
+          "{−3 ± √7}",
+          "{3 ± √7}",
+          "{−3 ± √11}",
+          "{3 ± √11}"
+        ],
+        "correctIndex": 1,
+        "explanation": [
+          "Move the constant: x² − 6x = −2. Add (6/2)² = 9 to both sides.",
+          "(x − 3)² = 7, so x − 3 = ±√7.",
+          "x = 3 ± √7."
+        ],
+        "id": 15
+      },
+      {
+        "category": "Solving Quadratics",
+        "prompt": "Solve for x by using the quadratic formula: 2x² − 4x − 3 = 0",
+        "options": [
+          "{(−2 ± √12)/2}",
+          "{(2 ± √10)/2}",
+          "{2 ± √10}",
+          "{(−2 ± 2√5)/2}"
+        ],
+        "correctIndex": 1,
+        "explanation": [
+          "a = 2, b = −4, c = −3.",
+          "Discriminant: (−4)² − 4(2)(−3) = 16 + 24 = 40.",
+          "x = (4 ± 2√10)/4 = (2 ± √10)/2."
+        ],
+        "id": 16
+      },
+      {
+        "category": "Solving Quadratics",
+        "prompt": "Solve for x by using the quadratic formula: x² − 4x − 1 = 0",
+        "options": [
+          "{2 ± √5}",
+          "{−2 ± 2√5}",
+          "{2 ± 2√5}",
+          "{−2 ± √5}"
+        ],
+        "correctIndex": 0,
+        "explanation": [
+          "a = 1, b = −4, c = −1.",
+          "Discriminant: 16 + 4 = 20.",
+          "x = (4 ± 2√5)/2 = 2 ± √5."
+        ],
+        "id": 17
+      },
+      {
+        "category": "Complex Numbers",
+        "prompt": "Completely simplify the radical: √−256",
+        "options": [
+          "16i",
+          "16",
+          "−16i",
+          "256i"
+        ],
+        "correctIndex": 0,
+        "explanation": [
+          "√−256 = √−1 · √256.",
+          "√−1 = i and √256 = 16, so the answer is 16i."
+        ],
+        "id": 18
+      },
+      {
+        "category": "Complex Numbers",
+        "prompt": "Solve for x by taking square roots: 3(x − 4)² = −60",
+        "options": [
+          "{4 ± 2√5}",
+          "{4 ± 10i}",
+          "{4 ± 2i√5}",
+          "{4 ± i√20}"
+        ],
+        "correctIndex": 2,
+        "explanation": [
+          "Divide by 3: (x − 4)² = −20.",
+          "x − 4 = ±√−20 = ± i√20 = ± 2i√5.",
+          "x = 4 ± 2i√5."
+        ],
+        "id": 19
+      },
+      {
+        "category": "Complex Numbers",
+        "prompt": "Simplify: (7 − 2i) + (−3 + 6i).",
+        "options": [
+          "4 − 8i",
+          "10 + 4i",
+          "4 + 8i",
+          "4 + 4i"
+        ],
+        "correctIndex": 3,
+        "explanation": [
+          "Add real parts: 7 + (−3) = 4.",
+          "Add imaginary parts: −2i + 6i = 4i. Result: 4 + 4i."
+        ],
+        "id": 20
+      },
+      {
+        "category": "Complex Numbers",
+        "prompt": "Simplify: (6 + 5i) − (2 −3i).",
+        "options": [
+          "8 + 8i",
+          "4 + 8i",
+          "4 + 2i",
+          "4 − 8i"
+        ],
+        "correctIndex": 0,
+        "explanation": [
+          "Distribute the minus: 6 + 5i − 2 + 3i.",
+          "Real: 6 − 2 = 4; imaginary: 5i + 3i = 8i. Result: 8 + 8i."
+        ],
+        "id": 21
+      },
+      {
+        "category": "Complex Numbers",
+        "prompt": "Simplify: (4 + i)(2 − 3i).",
+        "options": [
+          "11 − 10i",
+          "11 − 14i",
+          "5 − 10i",
+          "8 − 3i"
+        ],
+        "correctIndex": 0,
+        "explanation": [
+          "FOIL: 8 − 12i + 2i − 3i².",
+          "i² = −1, so −3i² = +3.",
+          "Result: (8 + 3) − 10i = 11 − 10i."
+        ],
+        "id": 22
+      },
+      {
+        "category": "Complex Numbers",
+        "prompt": "Simplify: (3 + 2i)(1 + 5i).",
+        "options": [
+          "−7 + 17i",
+          "13 + 17i",
+          "−7 + 10i",
+          "3 + 10i"
+        ],
+        "correctIndex": 0,
+        "explanation": [
+          "FOIL: 3 + 15i + 2i + 10i².",
+          "i² = −1, so 10i² = −10.",
+          "Result: (3 − 10) + 17i = −7 + 17i."
+        ],
+        "id": 23
+      },
+      {
+        "category": "Complex Numbers",
+        "prompt": "Simplify: (4 + 4i)/(1 + i).",
+        "options": [
+          "2 + 5i",
+          "5 − i",
+          "4",
+          "5 + i"
+        ],
+        "correctIndex": 2,
+        "explanation": [
+          "Multiply top and bottom by the conjugate 1 − i.",
+          "Numerator: 4 − 4i + 4i − 4i² = 8; denominator: 1 − i² = 2.",
+          "Result: 8/2 = 4."
+        ],
+        "id": 24
+      },
+      {
+        "category": "Complex Numbers",
+        "prompt": "Simplify: (2 + 3i)/(2 − i).",
+        "options": [
+          "(1 + 8i)/5",
+          "(1 − 8i)/5",
+          "(1 + 8i)/3",
+          "(7 + 8i)/5"
+        ],
+        "correctIndex": 0,
+        "explanation": [
+          "Multiply top and bottom by the conjugate 2 + i.",
+          "Numerator: 4 + 2i + 6i + 3i² = 1 + 8i; denominator: 4 + 1 = 5.",
+          "Result: (1 + 8i)/5."
+        ],
+        "id": 25
+      },
+      {
+        "category": "Function Operations",
+        "prompt": "For questions 26–27, given h(x) = 3x + 1 and g(x) = x² − 2x + 3, find the function value.  (h − g)(−1) =",
+        "options": [
+          "−12",
+          "−8",
+          "4",
+          "8"
+        ],
+        "correctIndex": 1,
+        "explanation": [
+          "h(−1) = 3(−1) + 1 = −2.",
+          "g(−1) = (−1)² − 2(−1) + 3 = 1 + 2 + 3 = 6.",
+          "(h − g)(−1) = −2 − 6 = −8."
+        ],
+        "id": 26
+      },
+      {
+        "category": "Function Operations",
+        "prompt": "For question 27, given h(x) = 3x + 1 and g(x) = x² − 2x + 3, find the function value.  (h·g)(3) =",
+        "options": [
+          "16",
+          "19",
+          "83",
+          "60"
+        ],
+        "correctIndex": 3,
+        "explanation": [
+          "h(3) = 3(3) + 1 = 10.",
+          "g(3) = 3² − 2(3) + 3 = 9 − 6 + 3 = 6.",
+          "(h·g)(3) = 10 · 6 = 60."
+        ],
+        "id": 27
+      },
+      {
+        "category": "Factoring",
+        "prompt": "Factor the expression 3x² − 48.",
+        "options": [
+          "(3x − 4)(3x + 4)",
+          "3(x − 16)(x + 16)",
+          "3(x − 4)(x + 4)",
+          "3(x − 4)²"
+        ],
+        "correctIndex": 2,
+        "explanation": [
+          "Factor out the GCF 3: 3(x² − 16).",
+          "x² − 16 is a difference of squares: (x − 4)(x + 4).",
+          "Result: 3(x − 4)(x + 4)."
+        ],
+        "id": 28
+      },
+      {
+        "category": "Factoring",
+        "prompt": "Factor the expression 64x³ − 1.",
+        "options": [
+          "(4x − 1)(16x² − 4x + 1)",
+          "(4x − 1)(16x² + 4x + 1)",
+          "(4x − 1)(16x² + 4x − 1)",
+          "(4x − 1)(16x² − 4x − 1)"
+        ],
+        "correctIndex": 1,
+        "explanation": [
+          "Difference of cubes with a = 4x, b = 1: a³ − b³ = (a − b)(a² + ab + b²).",
+          "Result: (4x − 1)(16x² + 4x + 1)."
+        ],
+        "id": 29
+      },
+      {
+        "category": "Factoring",
+        "prompt": "Factor the expression 3x² + 24.",
+        "options": [
+          "3(x + 2)(x² + 4)",
+          "3(x + 2)(x² − 4x + 4)",
+          "3(x² + 8)",
+          "3(x + 2)(x² − 2x + 4)"
+        ],
+        "correctIndex": 2,
+        "explanation": [
+          "Factor out the GCF 3: 3(x² + 8).",
+          "x² + 8 has no factor pair over the integers — it does not factor further.",
+          "Result: 3(x² + 8)."
+        ],
+        "id": 30
+      },
+      {
+        "category": "Factoring",
+        "prompt": "Factor the expression x³ − 2x² + 4x − 8.",
+        "options": [
+          "(x² + 4)(x − 2)",
+          "(x² + 4)(x + 2)",
+          "(x² − 2)(x + 4)",
+          "(x² + 4)(x² − 2)"
+        ],
+        "correctIndex": 0,
+        "explanation": [
+          "Group: x²(x − 2) + 4(x − 2).",
+          "Factor out the common binomial: (x − 2)(x² + 4)."
+        ],
+        "id": 31
+      },
+      {
+        "category": "Factoring",
+        "prompt": "Factor the expression 4x³ − 8x² + 3x − 6.",
+        "options": [
+          "(4x² + 2)(x − 2)",
+          "(4x² − 3)(x − 2)",
+          "(4x² + 3)(x − 2)",
+          "(4x² − 2)(x + 3)"
+        ],
+        "correctIndex": 2,
+        "explanation": [
+          "Group: 4x²(x − 2) + 3(x − 2).",
+          "Factor out (x − 2): (x − 2)(4x² + 3)."
+        ],
+        "id": 32
+      },
+      {
+        "category": "Rational Expressions",
+        "prompt": "Simplify: 20x²/35x⁶.",
+        "options": [
+          "4/(7x⁴)",
+          "4x⁴/7",
+          "4/(7x³)",
+          "4/(7x⁸)"
+        ],
+        "correctIndex": 0,
+        "explanation": [
+          "Reduce the coefficients: 20/35 = 4/7.",
+          "Subtract exponents: x²/x⁶ = 1/x⁴.",
+          "Result: 4/(7x⁴)."
+        ],
+        "id": 33
+      },
+      {
+        "category": "Rational Expressions",
+        "prompt": "Simplify: (n³ − n² − 6n)/(n² − 4n).",
+        "options": [
+          "(n + 3)/(n + 3)",
+          "(n − 3)/(n − 2)",
+          "(n + 3)/(n − 2)",
+          "(n − 3)/(n + 2)"
+        ],
+        "correctIndex": 2,
+        "explanation": [
+          "Factor out n from top and bottom and cancel it: (n² − n − 6)/(n − 4).",
+          "Factor the trinomial: n² − n − 6 = (n + 3)(n − 2).",
+          "Cancel the common factor (n − 2). Result: (n + 3)/(n − 2)."
+        ],
+        "id": 34
+      },
+      {
+        "category": "Rational Expressions",
+        "prompt": "Find the product: (5ab/4c²) · (8bc/10a²).",
+        "options": [
+          "b²/(ac²)",
+          "b²/ac",
+          "ab²/c",
+          "2b²/(ac)"
+        ],
+        "correctIndex": 3,
+        "explanation": [
+          "Multiply: (5ab · 8bc)/(4c² · 10a²) = 40ab²c/(40a²c²).",
+          "Cancel 40, one a, and one c.",
+          "Result: 2b²/(ac)."
+        ],
+        "id": 35
+      },
+      {
+        "category": "Rational Expressions",
+        "prompt": "Find the product: (5y − 10)/(y² + y − 6) · (y + 3)/(y − 2).",
+        "options": [
+          "5/(y − 2)",
+          "5/(y² + y − 6)",
+          "5y/(y − 2)",
+          "5/(y + 3)"
+        ],
+        "correctIndex": 2,
+        "explanation": [
+          "Factor: 5(y − 2)/((y + 3)(y − 2)) · (y + 3)/(y − 2).",
+          "Cancel (y + 3) and one (y − 2). Result: 5y/(y − 2)."
+        ],
+        "id": 36
+      },
+      {
+        "category": "Rational Expressions",
+        "prompt": "Find the quotient: (15m⁵n/4p⁴q) ÷ (5mn²/8pq).",
+        "options": [
+          "6n/(mp)",
+          "6m/(np)",
+          "6m⁴/(np³)",
+          "75m³n/(32p²q⁴)"
+        ],
+        "correctIndex": 2,
+        "explanation": [
+          "Multiply by the reciprocal: (15m⁵n/4p⁴q) · (8pq/5mn²).",
+          "Coefficients: 15·8/(4·5) = 6. Variables: m⁵/m = m⁴, n/n² = 1/n, p/p⁴ = 1/p³, q cancels.",
+          "Result: 6m⁴/(np³)."
+        ],
+        "id": 37
+      },
+      {
+        "category": "Rational Expressions",
+        "prompt": "Find the quotient: (x² + 3x − 10)/(x² + 6x + 5) ÷ (x − 2)/(x² + 2x − 3).",
+        "options": [
+          "(x − 1)/(x + 5)",
+          "1/(x − 1)",
+          "(x − 2)(x − 1)/(x + 5)",
+          "x − 1"
+        ],
+        "correctIndex": 0,
+        "explanation": [
+          "Multiply by the reciprocal: [(x + 5)(x − 2)]/[(x + 5)(x + 1)] · (x² + 2x − 3)/(x − 2).",
+          "Factor x² + 2x − 3 = (x + 3)(x − 1), then cancel the common factors (x + 5) and (x − 2).",
+          "After cancelling the (x + 3) pairs as well, the result is (x − 1)/(x + 5)."
+        ],
+        "id": 38
+      },
+      {
+        "category": "Rational Expressions",
+        "prompt": "Find the sum: 7x/20 + 9x/20.",
+        "options": [
+          "8x/5",
+          "4x/5",
+          "5x/4",
+          "2x/5"
+        ],
+        "correctIndex": 1,
+        "explanation": [
+          "Same denominator, so add numerators: (7x + 9x)/20 = 16x/20.",
+          "Simplify: 16x/20 = 4x/5."
+        ],
+        "id": 39
+      },
+      {
+        "category": "Rational Expressions",
+        "prompt": "Find the difference: (6x + 1)/(x² + 5x + 4) − (2x − 3)/(x² + 5x + 4).",
+        "options": [
+          "4/(x + 4)",
+          "(8x − 2)/(x² + 5x + 4)",
+          "4/(x + 1)",
+          "8x − 2"
+        ],
+        "correctIndex": 0,
+        "explanation": [
+          "Same denominator: subtract numerators (6x + 1) − (2x − 3) = 4x + 4.",
+          "Factor: 4(x + 1)/((x + 1)(x + 4)).",
+          "Cancel (x + 1). Result: 4/(x + 4)."
+        ],
+        "id": 40
+      },
+      {
+        "category": "Rational Expressions",
+        "prompt": "Find the quotient: 3/(8w) ÷ z/(4w).",
+        "options": [
+          "3/(2z)",
+          "8/(6wz)",
+          "4z/(3w²)",
+          "24w/(8z)"
+        ],
+        "correctIndex": 0,
+        "explanation": [
+          "Multiply by the reciprocal: (3/8w) · (4w/z).",
+          "The w variables cancel: (3·4w)/(8w·z) = 12/(8z).",
+          "Simplify: 12/(8z) = 3/(2z)."
+        ],
+        "id": 41
+      },
+      {
+        "category": "Rational Expressions",
+        "prompt": "Find the quotient: (x² + 15x − 2)/(3x² + 3x − 2) ÷ 4/(x + 2).",
+        "options": [
+          "(x² + 15x − 2)/(12x² + 12x − 8)",
+          "(x − 1)/(3x − 2)",
+          "(x + 1)/(3x − 8)",
+          "(x + 1)/(x + 2)"
+        ],
+        "correctIndex": 1,
+        "explanation": [
+          "Multiply by the reciprocal: [(x² + 15x − 2)(x + 2)]/[4(3x² + 3x − 2)].",
+          "The denominator 3x² + 3x − 2 shares the factor (x + 2) with the numerator, so cancel (x + 2) and reduce 4 against the 12 that remains.",
+          "Result: (x − 1)/(3x − 2)."
+        ],
+        "id": 42
+      },
+      {
+        "category": "Radicals",
+        "prompt": "Simplify: √243.",
+        "options": [
+          "9√3",
+          "27√3",
+          "3√9",
+          "81√3"
+        ],
+        "correctIndex": 0,
+        "explanation": [
+          "Find the largest perfect square factor: 243 = 81 · 3.",
+          "√243 = √81 · √3 = 9√3."
+        ],
+        "id": 43
+      },
+      {
+        "category": "Radicals",
+        "prompt": "Simplify: −4√(81w¹⁶).",
+        "options": [
+          "−36w⁸",
+          "−36w⁵",
+          "−4√(9w⁵)",
+          "−36w⁴"
+        ],
+        "correctIndex": 0,
+        "explanation": [
+          "√81 = 9 and √w⁸⁶ = w⁸ (the square root halves the exponent: 16 ÷ 2 = 8).",
+          "−4 · 9w⁸ = −36w⁸."
+        ],
+        "id": 44
+      },
+      {
+        "category": "Radicals",
+        "prompt": "Simplify: 4√3 + √75.",
+        "options": [
+          "20√3",
+          "5√3",
+          "9√3",
+          "5√78"
+        ],
+        "correctIndex": 2,
+        "explanation": [
+          "√75 = √(25 · 3) = 5√3.",
+          "Like radicals: 4√3 + 5√3 = 9√3."
+        ],
+        "id": 45
+      },
+      {
+        "category": "Radicals",
+        "prompt": "Simplify: 2√27 − 4√12.",
+        "options": [
+          "−2√15",
+          "14√3",
+          "−2√3",
+          "2√3"
+        ],
+        "correctIndex": 2,
+        "explanation": [
+          "2√27 = 2·3√3 = 6√3;  4√12 = 4·2√3 = 8√3.",
+          "6√3 − 8√3 = −2√3."
+        ],
+        "id": 46
+      },
+      {
+        "category": "Radicals",
+        "prompt": "Multiply and simplify: 3√(10x³) · 5√(2x⁵).",
+        "options": [
+          "30x⁴√5",
+          "60x⁴√5",
+          "30x²√5",
+          "30x²√(10)"
+        ],
+        "correctIndex": 0,
+        "explanation": [
+          "Coefficients: 3 · 5 = 15. Radicands: 10x³ · 2x⁵ = 20x⁸.",
+          "√(20x⁸) = 2x⁴√5.",
+          "Result: 15 · 2x⁴√5 = 30x⁴√5."
+        ],
+        "id": 47
+      },
+      {
+        "category": "Radicals",
+        "prompt": "Multiply: (5 + √3)(2 −√3).",
+        "options": [
+          "10 −3√3",
+          "13 −3√3",
+          "7 −3√3",
+          "10 −3√9"
+        ],
+        "correctIndex": 2,
+        "explanation": [
+          "FOIL: 5·2 = 10, 5·(−√3) = −5√3, √3·2 = 2√3, √3·(−√3) = −3.",
+          "Combine: 10 − 3 + (−5 + 2)√3 = 7 −3√3."
+        ],
+        "id": 48
+      },
+      {
+        "category": "Radicals",
+        "prompt": "Simplify: (10 + √5)/√5.",
+        "options": [
+          "10√5 + 1",
+          "(10 + √5)/5",
+          "2√5 + 5",
+          "2√5 + 1"
+        ],
+        "correctIndex": 3,
+        "explanation": [
+          "Split the fraction: 10/√5 + √5/√5.",
+          "Rationalize: 10/√5 = 10√5/5 = 2√5;  and √5/√5 = 1.",
+          "Result: 2√5 + 1."
+        ],
+        "id": 49
+      },
+      {
+        "category": "Radicals",
+        "prompt": "Simplify: (4 + √2)/(2 −√2).",
+        "options": [
+          "5 + 3√2",
+          "5 + √2",
+          "3 + 3√2",
+          "(5 + 3√6)/3"
+        ],
+        "correctIndex": 0,
+        "explanation": [
+          "Multiply top and bottom by the conjugate 2 + √2.",
+          "Numerator: (4 + √2)(2 + √2) = 8 + 4√2 + 2√2 + 2 = 10 + 6√2.",
+          "Denominator: 2² − (√2)² = 4 − 2 = 2. Result: 5 + 3√2."
+        ],
+        "id": 50
+      }
+    ]
+  }
+]

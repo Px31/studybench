@@ -1,0 +1,12 @@
+{
+  "name": "Studybench",
+  "short_name": "Studybench",
+  "description": "A local-first study platform: knowledge library, tests, flashcards, and Claude-powered research.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FAF9F5",
+  "theme_color": "#FAF9F5",
+  "icons": [
+    { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

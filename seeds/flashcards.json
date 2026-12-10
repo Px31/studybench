@@ -1,0 +1,102 @@
+[
+  {
+    "title": "Quadratics & Complex Numbers",
+    "knowledgeIds": [
+      1
+    ],
+    "cards": [
+      {
+        "front": "Multiply a complex number by its conjugate:  (5 + 3i)(5 − 3i)",
+        "back": "34\n\nThe conjugate of 5 + 3i is 5 − 3i — flip the sign of the imaginary part.\n(a + bi)(a − bi) = a² − (bi)² = a² − b²i² = a² + b²  (since i² = −1).\n5² + 3² = 25 + 9 = 34.  The product is always a real number.",
+        "learned": true
+      },
+      {
+        "front": "Simplify:  √(−9)",
+        "back": "3i\n\n√(−9) = √(−1 · 9) = √(−1) · √9.\n√(−1) = i  and  √9 = 3.\nSo √(−9) = 3i.",
+        "learned": false
+      },
+      {
+        "front": "Factor completely:  16x² − 25",
+        "back": "(4x − 5)(4x + 5)\n\nBoth terms are perfect squares:  16x² = (4x)²  and  25 = 5².\nDifference of squares:  u² − v² = (u − v)(u + v)  with u = 4x, v = 5.\nResult:  (4x − 5)(4x + 5).",
+        "learned": true
+      },
+      {
+        "front": "Factor completely:  x² + 2x − 35",
+        "back": "(x − 5)(x + 7)\n\nFind two numbers that multiply to c = -35 and add to -2 (they flip the sign of the middle term b = 2): they are 5 and -7.\nSo  x² + 2x − 35 = (x − 5)(x + 7).\nCheck with FOIL: (x − 5)(x + 7) = x² − (5 + -7)x + -35 ✓",
+        "learned": true
+      },
+      {
+        "front": "Factor by grouping:  x³ + 2x² + 5x + 10",
+        "back": "(x² + 5)(x + 2)\n\nGroup the first two and last two terms:  (x³ + 2x²) + (5x + 10).\nFactor each group:  x²(x + 2) + 5(x + 2).\nThe common binomial factor (x + 2) gives  (x² + 5)(x + 2).",
+        "learned": false
+      },
+      {
+        "front": "Factor completely:  x³ − 8",
+        "back": "(x + 2)(x² − 2x + 4)\n\nBoth terms are cubes:  x³ and −8 = (−2)³.\nSum/difference of cubes:  u³ ± v³ = (u ± v)(u² ∓ uv + v²).\nWith u = x and v = 2:  (x + 2)(x² − 2x + 4).  Note the middle factor always keeps a \"+\" on its last term.",
+        "learned": false
+      },
+      {
+        "front": "Factor completely:  6x² − 17x + 12",
+        "back": "(2x − 3)(3x − 4)\n\nLook for factors of the form (px − q)(rx − s): the leading coefficients must satisfy 2 · 3 = 6, and the constants must satisfy 3 · 4 = 12.\nThe middle term then works out to −(2·4 + 3·3)x = −17x, which matches the polynomial.\nCheck by FOIL: (2x − 3)(3x − 4) = 6x² − 17x + 12 ✓",
+        "learned": false
+      },
+      {
+        "front": "Simplify:  (x² − 49) / (x − 7)",
+        "back": "x + 7\n\nFactor the numerator (difference of squares):  x² − 49 = (x − 7)(x + 7).\nCancel the common factor (x − 7) with the denominator.\nResult:  x + 7   (with x ≠ 7).",
+        "learned": false
+      },
+      {
+        "front": "Simplify:  (x² − 6x + 8) / (x − 2)",
+        "back": "x − 4\n\nFactor the numerator:  x² − 6x + 8 = (x − 2)(x − 4).\nCancel (x − 2) top and bottom.\nResult:  x − 4.",
+        "learned": false
+      },
+      {
+        "front": "Multiply and simplify:  ((x² − 16) / (x + 3)) · ((x + 3) / (x − 4))",
+        "back": "x + 4\n\nFactor:  x² − 16 = (x − 4)(x + 4).\nCancel (x − 4) and (x + 3) diagonally.\nResult:  x + 4.",
+        "learned": false
+      },
+      {
+        "front": "Combine:  (x − 1) / (x − 2) − (x − 6) / (x − 2)",
+        "back": "(x + 5) / (x − 2)\n\nThe denominators already match (x − 2), so combine the numerators over that single denominator.\nSubtracting: (x − 1) − (x − 6) — the x terms cancel and the constants combine to 5.\nResult:  (x + 5) / (x − 2).  The denominator does NOT change when adding or subtracting fractions.",
+        "learned": false
+      },
+      {
+        "front": "Simplify:  (8x³) / (2x)",
+        "back": "4x²\n\nDivide the coefficients:  8 / 2 = 4.\nSubtract exponents on x:  x³ / x¹ = x².\nResult:  4x².",
+        "learned": false
+      },
+      {
+        "front": "State the restrictions on the variable:  (x + 3) / (x² − 9)",
+        "back": "x ≠ 3 and x ≠ −3\n\nRestrictions come from the denominator:  x² − 9 ≠ 0.\nFactor:  (x − 3)(x + 3) ≠ 0.\nSo x ≠ 3 and x ≠ −3 — even though (x + 3) cancels, the restriction remains.",
+        "learned": false
+      },
+      {
+        "front": "Add and simplify:  √12 + √27",
+        "back": "5√3\n\nSimplify each radical:  √12 = 2√3  and  √27 = 3√3.\nLike radicals add coefficients only:  2√3 + 3√3 = 5√3.\n(You cannot add under the root: √12 + √27 ≠ √39.)",
+        "learned": false
+      },
+      {
+        "front": "Multiply and simplify:  √27 · √12",
+        "back": "18\n\n√27 · √12 = √(27·12) = √(36·9).\nBoth 36 and 9 are perfect squares.\nResult:  6·3 = 18.",
+        "learned": false
+      },
+      {
+        "front": "Rationalize the denominator:  3 / √3",
+        "back": "3√3 / 3\n\nMultiply top and bottom by √3:  (3 · √3) / (√3 · √3).\nThe denominator becomes √3 · √3 = 3.\nResult:  3√3 / 3.",
+        "learned": false
+      },
+      {
+        "front": "Multiply:  (√6 + 2)(√6 − 2)",
+        "back": "2\n\nThis is a difference of squares pattern:  (u + v)(u − v) = u² − v²  with u = √6, v = 2.\n(√6)² − 2² = 6 − 4.\nResult:  2.",
+        "learned": false
+      },
+      {
+        "front": "Divide and simplify:  √50 / √2",
+        "back": "5\n\nQuotient rule:  √50 / √2 = √(50 / 2) = √25.\n√25 = 5.\nResult:  5.",
+        "learned": false
+      }
+    ],
+    "id": 1,
+    "createdAt": "2026-12-09T00:36:41+00:00"
+  }
+]
