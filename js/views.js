@@ -489,7 +489,7 @@ function feedbackPanel(kind){
     <div class="slide fb"><div class="fb-in">
       <div class="feedback ${kind}">
         <div class="verdict">${verdict}</div>
-        <ol>${q.explanation.map(s => `<li>${mathHTML(s)}</li>`).join('')}</ol>
+        <ol id="fbsteps">${q.explanation.map(s => `<li>${mathHTML(s)}</li>`).join('')}</ol>
       </div>
     </div></div>
     <div class="qactions"><button class="btn primary" id="next">${last ? 'See results →' : 'Next question →'}</button></div>`;
@@ -497,6 +497,7 @@ function feedbackPanel(kind){
     const s = $('#fb .slide');
     if (s) s.classList.add('open');
   }));
+  chatReveal($('#fbsteps'), 220);
   $('#next').addEventListener('click', () => {
     if (last){
       let sc = 0; P.qs.forEach((q, i) => { if (P.answers[i] === q.correctIndex) sc++; });
@@ -516,7 +517,7 @@ function toggleExplain(q){
   E.innerHTML = `
     <div class="ex-in">
       <div class="learn-head">💡 Explanation${aiOn() ? '' : ' (standard)'}</div>
-      <ol class="explain-list">${(q.explanation && q.explanation.length ? q.explanation : ['No steps recorded for this question.']).map(s => `<li>${mathHTML(s)}</li>`).join('')}</ol>
+      <ol class="explain-list" id="explist">${(q.explanation && q.explanation.length ? q.explanation : ['No steps recorded for this question.']).map(s => `<li>${mathHTML(s)}</li>`).join('')}</ol>
       <div class="learn-nav">
         <button class="btn ghost sm" id="exprac">🎯 Practice a similar problem</button>
         ${aiOn()
@@ -525,6 +526,7 @@ function toggleExplain(q){
       </div>
     </div>`;
   E.classList.add('open');
+  chatReveal($('#explist'), 150);
   const ae = $('#aiex');
   if (ae) ae.onclick = () => copyText(explainPrompt(q));
   $('#exprac').onclick = () => startPracticeFrom(q);

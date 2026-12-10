@@ -573,6 +573,13 @@ body, .rail, .card, .rowcard, .qcard, .panel, .material, .promptbox, .option,
 .qcard em, .feedback em, .learn em, .ex-in em, .hint-in em, .learn-pq em{font-family:var(--serif); font-style:italic;}
 sup{font-size:.72em;}
 .explain-list{margin-left:20px; display:grid; gap:7px; font-size:.93rem; line-height:1.6; color:var(--ink);}
+/* Chat-style explanation reveal (util.js chatReveal) */
+@keyframes stepin{from{opacity:0; transform:translateY(7px);} to{opacity:1; transform:none;}}
+.feedback ol li.step-hidden, .explain-list li.step-hidden{opacity:0; visibility:hidden;}
+.feedback ol li.step-in, .explain-list li.step-in{visibility:visible; animation:stepin .38s var(--ease-ui) both;}
+@media (prefers-reduced-motion: reduce){
+  .feedback ol li.step-in, .explain-list li.step-in{animation:none;}
+}
 body.no-agent .rail-claude{display:none;}
 #learn{margin-top:var(--sp-3); border:1.5px solid var(--accent); background:var(--accent-soft); border-radius:var(--r-md); padding:18px 20px; }
 .learn-head{font-weight:700; font-size:1.02rem; margin-bottom:12px;}

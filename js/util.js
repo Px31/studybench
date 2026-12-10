@@ -167,3 +167,21 @@ function mathHTML(raw){
   return s;
 }
 
+/* Chat-style reveal: explanation steps type in one after another, like an
+   assistant reply streaming. delayMs staggers the start (panel open slide). */
+function chatReveal(list, delayMs = 150){
+  if (!list) return;
+  const lis = Array.from(list.children);
+  lis.forEach(li => li.classList.add('step-hidden'));
+  let d = delayMs;
+  lis.forEach(li => {
+    setTimeout(() => {
+      const done = () => li.classList.remove('step-hidden', 'step-in');
+      li.classList.add('step-in');
+      li.addEventListener('animationend', done, { once: true });
+      setTimeout(done, 700); /* throttled tabs never fire animationend — unstick anyway */
+    }, d);
+    d += 160 + Math.min(li.textContent.length * 7, 520);
+  });
+}
+

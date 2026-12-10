@@ -739,6 +739,9 @@ function slotFamily(sq){
 }
 let _lastFresh = new Set();
 function freshQuestions(test){
+  /* Claude/MCP-authored tests carry exact written questions with no generator
+     slots — replay them verbatim. Only locally generated tests get rotation. */
+  if (test && (test.source === 'claude' || test.source === 'mcp')) return test.questions;
   const used = new Set(), out = [];
   ((test && test.questions) || []).forEach(sq => {
     let q = null;
