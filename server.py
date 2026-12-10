@@ -146,7 +146,9 @@ class Handler(SimpleHTTPRequestHandler):
     def _route(self, method):
         path = self.path.split("?")[0]
         if path == "/api/state" and method == "GET":
-            return self._json({**{col: load(col) for col in COLS}, "aiSeen": ai_seen()})
+            return self._json({**{col: load(col) for col in COLS}, "aiSeen": ai_seen(),
+                               "install": {"dir": str(ROOT),
+                                           "mcp": str(ROOT / "math_platform_mcp.py")}})
         mm = MEDIA_RE.match(path)
         if mm:
             return self._media(method, mm.group(1))

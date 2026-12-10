@@ -1035,19 +1035,46 @@ function commandPalette(){
 function agentSetupModal(){
   openModal(`
     <h2>Welcome to Studybench</h2>
-    <div class="msub">Will you be using it with an AI agent — Claude with the <b>math-platform</b> connector?</div>
-    <div class="learn-note" style="margin:12px 0 4px">
-      With an agent, Claude adds material, authors tests from any material or photos, researches topics,
-      and explains any question. Without one, everything still works: tests generate from the built-in
-      <b>${typeof BANK !== 'undefined' && BANK.length ? BANK.length + ' confirmed' : 'built-in'} question bank</b>
-      and every question carries its standard explanation. You can change this anytime in Settings.
+    <div class="msub">Demo data is already loaded — a semester exam and a flashcard deck. Pick how you'll make your own material, or just explore.</div>
+    <div class="setupgrid">
+      <div class="setupcard">
+        <h4>Claude Desktop</h4>
+        <div class="desc">Paste material or photos into Claude and ask for a test — the <b>math-platform</b> MCP connector files it here.</div>
+        <pre class="promptbox cfgpre">${esc(claudeMcpConfig())}</pre>
+        <div class="desc">Merge into the <b>mcpServers</b> block of <span class="kbd">claude_desktop_config.json</span> — Windows <b>%APPDATA%\\Claude</b>, macOS <b>~/Library/Application Support/Claude</b> — then restart Claude.</div>
+        <div class="actions">
+          <button class="btn ghost sm" data-copy="claude"><span class="cg-t">Copy config</span></button>
+          <button class="btn primary sm" data-ag-path="yes">Use Claude</button>
+        </div>
+      </div>
+      <div class="setupcard">
+        <h4>Codex CLI</h4>
+        <div class="desc">Same server, same tools — registered in Codex instead of Claude.</div>
+        <pre class="promptbox cfgpre">${esc(codexMcpConfig())}</pre>
+        <div class="desc">Append to <span class="kbd">~/.codex/config.toml</span>, or run the one-liner:</div>
+        <pre class="promptbox cfgpre">${esc(codexMcpCli())}</pre>
+        <div class="actions">
+          <button class="btn ghost sm" data-copy="codex"><span class="cg-t">Copy config</span></button>
+          <button class="btn primary sm" data-ag-path="yes">Use Codex</button>
+        </div>
+      </div>
+      <div class="setupcard">
+        <h4>No AI for now</h4>
+        <div class="desc">Offline mode: the <b>${BANK.length}-question</b> confirmed bank, local generators, tests you author yourself, and standard explanations on every question.</div>
+        <div class="actions"><button class="btn ghost sm" data-ag-path="no">Explore offline</button></div>
+      </div>
     </div>
-    <div class="m-actions">
-      <button class="btn ghost" id="ag-no">No AI — offline mode</button>
-      <button class="btn primary" id="ag-yes">Yes, I use Claude</button>
-    </div>`);
-  $('#ag-yes').onclick = () => { closeModal(); setAgent('yes'); toast('AI mode on — Claude features unlocked'); };
-  $('#ag-no').onclick = () => { closeModal(); setAgent('no'); toast('Offline mode — question bank + standard explanations'); };
+    <div class="set-note">Both configs stay available in <b>Settings → Local AI</b>, and this wizard re-runs from there. An agent's heartbeat unlocks AI mode automatically once a connector is live.</div>
+  `, true);
+  document.querySelectorAll('#modal-root [data-copy]').forEach(b => b.onclick = () =>
+    flashCopied(b, b.dataset.copy === 'claude' ? claudeMcpConfig() : codexMcpConfig()));
+  document.querySelectorAll('#modal-root [data-ag-path]').forEach(b => b.onclick = () => {
+    closeModal();
+    setAgent(b.dataset.agPath);
+    toast(b.dataset.agPath === 'no'
+      ? 'Offline mode — question bank + standard explanations'
+      : 'AI mode on — both configs live in Settings → Local AI');
+  });
 }
 
 /* =====================================================================
@@ -1062,19 +1089,34 @@ function viewSettings(){
       <div class="sub">Appearance lives in this browser; knowledge, tests and decks live in the <b>data/</b> folder next to the server.</div>
     </div>
     <div class="setgrid">
-      <div class="card">
-        <h3>AI agent</h3>
+      <div class="card wide">
+        <h3>Local AI — MCP setup</h3>
         <div class="setrow">
-          <div><b>Are you using an AI agent?</b><div class="desc">Claude features (photo tests, research, AI explanations) show when you answer yes — or when Claude has used the platform in the last 24h.</div></div>
+          <div><b>Agent mode</b><div class="desc">Claude features (photo tests, research, AI explanations) show when you answer yes — or when an agent has used the platform in the last 24h.</div></div>
           <div class="seg" id="seg-agent">
             <button data-ag="no" class="${AGENT === 'no' ? 'on' : ''}">Offline</button>
             <button data-ag="yes" class="${AGENT !== 'no' ? 'on' : ''}">Claude</button>
           </div>
         </div>
+        <div class="cfggrid">
+          <div class="cfgblock">
+            <div class="cfgh"><b>Claude Desktop</b><button class="btn ghost sm" data-copy="claude"><span class="cg-t">Copy config</span></button></div>
+            <div class="desc">Merge into the <b>mcpServers</b> block of <span class="kbd">claude_desktop_config.json</span> — Windows <b>%APPDATA%\\Claude</b>, macOS <b>~/Library/Application Support/Claude</b> — then restart Claude.</div>
+            <pre class="promptbox cfgpre">${esc(claudeMcpConfig())}</pre>
+          </div>
+          <div class="cfgblock">
+            <div class="cfgh"><b>Codex CLI</b><button class="btn ghost sm" data-copy="codex"><span class="cg-t">Copy config</span></button></div>
+            <div class="desc">Append to <span class="kbd">~/.codex/config.toml</span>, then <span class="kbd">codex mcp list</span> to confirm the server answers.</div>
+            <pre class="promptbox cfgpre">${esc(codexMcpConfig())}</pre>
+            <pre class="promptbox cfgpre">${esc(codexMcpCli())}</pre>
+          </div>
+        </div>
         <div class="set-note">
           Detected AI activity: <b>${aiDetected() ? 'yes' + (AI_SEEN ? ` (last ${fmtDate(AI_SEEN)})` : '') : 'no'}</b> ·
-          Question bank: <b>${BANK.length} confirmed questions</b> · AI mode: <b>${aiOn() ? 'on' : 'off'}</b>
+          Question bank: <b>${BANK.length} confirmed questions</b> · AI mode: <b>${aiOn() ? 'on' : 'off'}</b> ·
+          MCP server: <b>${esc(mcpScript())}</b>
         </div>
+        <div class="actions" style="margin-top:12px"><button class="btn ghost sm" id="setup-replay">↻ Re-run setup wizard</button></div>
       </div>
       <div class="card">
         <h3>Appearance</h3>
@@ -1122,6 +1164,9 @@ function viewSettings(){
       </div>
     </div>`;
   $('#seg-agent').querySelectorAll('button').forEach(b => b.onclick = () => setAgent(b.dataset.ag));
+  $('#view').querySelectorAll('[data-copy]').forEach(b => b.onclick = () =>
+    flashCopied(b, b.dataset.copy === 'claude' ? claudeMcpConfig() : codexMcpConfig()));
+  $('#setup-replay').onclick = agentSetupModal;
   $('#seg-theme').querySelectorAll('button').forEach(b => b.onclick = () => {
     themePref = b.dataset.t;
     try { localStorage.setItem('sb-theme', themePref); } catch {}

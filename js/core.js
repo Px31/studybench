@@ -86,6 +86,25 @@ async function copyText(s){
     document.execCommand('copy'); ta.remove(); toast('Copied to clipboard');
   }
 }
+/* ---- MCP client configs — first-launch wizard + Settings → Local AI ----
+   The server reports its own install path in /api/state, so the snippets
+   below always carry the exact math_platform_mcp.py path of this machine. */
+const mcpScript = () => (API.state.install && API.state.install.mcp) || 'math_platform_mcp.py';
+function claudeMcpConfig(){
+  return JSON.stringify({ mcpServers: { 'math-platform': { command: 'python', args: [mcpScript()] } } }, null, 2);
+}
+function codexMcpConfig(){
+  return `[mcp_servers.math-platform]\ncommand = "python"\nargs = ["${mcpScript().replace(/\\/g, '\\\\')}"]`;
+}
+const codexMcpCli = () => `codex mcp add math-platform -- python "${mcpScript()}"`;
+function flashCopied(btn, text, restore = 'Copy config'){
+  copyText(text);
+  const t = btn.querySelector('.cg-t') || btn;
+  btn.classList.add('copied'); t.textContent = 'Copied!';
+  clearTimeout(btn._ct);
+  btn._ct = setTimeout(() => { btn.classList.remove('copied'); t.textContent = restore; }, 1500);
+}
+
 function openModal(html, wide = false){
   const root = $('#modal-root');
   root.innerHTML = `<div class="overlay"><div class="panel ${wide ? 'wide' : ''}">${html}</div></div>`;

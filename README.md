@@ -78,17 +78,23 @@ card, the *Semester 1 Practice Exam* (50 questions, graph questions included),
 and the *Quadratics & Complex Numbers* flashcard deck — so the whole UX is
 explorable immediately. Delete or edit `data/` freely; it's your data.
 
-**First launch** asks whether you use an AI agent. Yes → Claude features
-unlock. No → offline mode: tests still generate from the question bank and
-local generators. The answer is detected automatically once the MCP server is
-used, and lives in Settings → AI agent.
+**First launch** runs a setup wizard — **Claude Desktop**, **Codex CLI**, or
+**No AI for now** (offline mode: the question bank and local generators still
+run everything). Both agent configs stay copyable under **Settings → Local
+AI**, and an agent's heartbeat unlocks AI mode automatically once a connector
+is live.
 
-### Connecting Claude (MCP setup)
+### Connecting an agent (MCP setup)
+
+The first-launch wizard shows your exact install path in every snippet below,
+and **Settings → Local AI** keeps both configs copyable forever.
+
+#### Claude Desktop
 
 Add this to the `mcpServers` block of Claude's config —
-`%LOCALAPPDATA%\Claude-3p\claude_desktop_config.json` on Windows,
-`claude_desktop_config.json` in Claude's config dir on macOS/Linux — and
-restart Claude:
+`%APPDATA%\Claude\claude_desktop_config.json` on Windows,
+`claude_desktop_config.json` in `~/Library/Application Support/Claude/` on
+macOS — and restart Claude:
 
 ```json
 {
@@ -101,12 +107,30 @@ restart Claude:
 }
 ```
 
-That's the whole setup. `fastmcp` is used when installed; without it the
-server serves itself over plain stdio. Claude then gets tools to add knowledge
-cards, generate and save tests (math topics generate locally, any other
-material Claude authors itself), save flashcard decks — graph questions carry
-`{"a": 1, "h": 2, "k": -3}`-style parabola data so the picture survives onto
-flashcards — research topics from the web, and explain concepts.
+#### Codex CLI
+
+Same server, same tools — registered in Codex instead. Append to
+`~/.codex/config.toml`:
+
+```toml
+[mcp_servers.math-platform]
+command = "python"
+args = ["C:\\path\\to\\studybench\\math_platform_mcp.py"]
+```
+
+…or skip the file entirely:
+
+```bash
+codex mcp add math-platform -- python "C:\path\to\studybench\math_platform_mcp.py"
+codex mcp list    # confirm the server answers
+```
+
+That's the whole setup for either client. `fastmcp` is used when installed;
+without it the server serves itself over plain stdio. The agent then gets tools
+to add knowledge cards, generate and save tests (math topics generate locally,
+any other material Claude authors itself), save flashcard decks — graph
+questions carry `{"a": 1, "h": 2, "k": -3}`-style parabola data so the picture
+survives onto flashcards — research topics from the web, and explain concepts.
 
 Try it: *"add this to my platform and make a 30-question test on it."*
 
