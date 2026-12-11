@@ -619,6 +619,7 @@ function normalizeQuestions(raw){
     const options = q.options.map(String);
     return {
       id: i + 1, category: q.category || 'Question', prompt: q.prompt,
+      stem: typeof q.stem === 'string' ? q.stem : null,
       options, correctIndex: idx,
       explanation: [].concat(q.explanation || []).filter(Boolean),
       graph: q.graph || graphFor({ prompt: q.prompt, options, correctIndex: idx }) || null,

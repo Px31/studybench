@@ -400,6 +400,7 @@ function viewPlayer(){
     </div>
     <div class="qcard" id="qcard">
       <span class="qcat">${esc(q.category)}</span>
+      ${q.stem ? `<div class="qstem">${mathHTML(q.stem)}</div>` : ''}
       <div class="qtext">${mathHTML(q.prompt)}${gq ? `<div class="graphbox"><canvas width="360" height="360"></canvas><div class="cap">y-range: −10 to 10 · yellow dot = vertex · dashed line = axis of symmetry</div></div>` : ''}</div>
       <div class="options">${q.options.map((o, i) => `
         <button class="option" data-i="${i}"><span class="letter">${'ABCD'[i]}</span><span>${mathHTML(o)}</span><kbd class="kbd hint">${i + 1}</kbd></button>`).join('')}

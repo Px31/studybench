@@ -339,6 +339,7 @@ body.rail-collapsed .nav-btn{justify-content:center; padding:10px 0;}
 .qcard{background:var(--card); border:1px solid var(--line); border-radius:var(--r-lg); padding:var(--sp-4);}
 .qcat{display:inline-block; font-size:.7rem; font-weight:700; text-transform:uppercase; letter-spacing:.9px; color:var(--accent); background:var(--accent-soft); border-radius:var(--r-xs); padding:3px 10px; margin-bottom:14px;}
 .qtext{font-size:1.25rem; line-height:1.55; margin-bottom:18px;}
+.qstem{font-size:.92rem; line-height:1.5; color:var(--faint); border-left:3px solid var(--line); padding:6px 12px; margin:-4px 0 16px;}
 .graphbox{margin-bottom:18px; text-align:center;}
 .graphbox canvas{background:var(--sunken); border:1px solid var(--line); border-radius:var(--r-sm); max-width:100%;}
 .graphbox .cap{font-size:.76rem; color:var(--faint); margin-top:7px;}
