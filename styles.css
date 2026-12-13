@@ -165,7 +165,7 @@ body.rail-collapsed .rail-toggle:hover{background:var(--accent); color:var(--on-
 .rail nav{display:flex; flex-direction:column; gap:2px;}
 .rail-over{font-size:.64rem; font-weight:700; letter-spacing:1.4px; text-transform:uppercase; color:var(--faint); padding:12px 12px 4px;}
 .nav-btn{display:flex; align-items:center; gap:11px; background:none; border:none; border-radius:var(--r-sm); padding:10px 12px; font-size:.93rem; color:var(--sub); text-align:left; transition:background .15s, color .15s;}
-.nav-btn svg{flex:none; width:17px; height:17px; stroke:currentColor; fill:none; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round;}
+.nav-btn svg{flex:none; width:18px; height:18px; stroke:currentColor; fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round;}
 .nav-btn:hover{background:var(--hover); color:var(--ink);}
 .nav-btn.active{background:var(--card); color:var(--ink); font-weight:600; box-shadow:var(--sh-1);}
 .nav-btn .n{margin-left:auto; font-size:.72rem; color:var(--sub); font-weight:600; background:var(--chipbg); border-radius:var(--r-pill); padding:1px 7px; line-height:1.35;}
@@ -327,6 +327,7 @@ body.rail-collapsed .nav-btn{justify-content:center; padding:10px 0;}
 #submit .kbd{margin-left:2px; padding:1px 6px;}
 .iconbtn{background:none; border:none; color:var(--faint); padding:5px 7px; border-radius:var(--r-xs); font-size:.85rem;}
 .iconbtn:hover{background:var(--chipbg); color:var(--ink);}
+.iconbtn svg{width:14px; height:14px; display:block; margin:auto; stroke:currentColor; fill:none; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round;}
 .actions{display:flex; gap:8px; flex-wrap:wrap;}
 
 /* ---------- progress ---------- */
@@ -443,7 +444,7 @@ body.rail-collapsed .nav-btn{justify-content:center; padding:10px 0;}
 .empty h3{font-family:var(--serif); color:var(--sub); font-size:1.15rem; margin-bottom:6px;}
 .empty p{font-size:.87rem; max-width:420px; margin:0 auto 16px;}
 .empty .eic{width:38px; height:38px; margin:0 auto 12px; display:block; color:var(--line2);}
-.empty .eic path, .empty .eic rect{fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round;}
+.empty .eic path, .empty .eic rect, .empty .eic circle{fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round;}
 .empty.arch-empty{padding:24px;}
 .empty.arch-empty .eic{width:30px; height:30px; margin-bottom:8px;}
 .empty.arch-empty p{margin-bottom:12px;}
@@ -518,6 +519,20 @@ body, .rail, .card, .rowcard, .qcard, .panel, .material, .promptbox, .option,
 .seg{display:inline-flex; background:var(--chipbg); border-radius:var(--r-sm); padding:3px; gap:2px;}
 .seg button{border:none; background:none; border-radius:var(--r-xs); padding:7px 15px; font-size:.84rem; font-weight:600; color:var(--sub); transition:background .15s, color .15s;}
 .seg button.on{background:var(--card); color:var(--ink); box-shadow:var(--sh-1);}
+.setup-seg{margin:0 0 16px;}
+.setup-note{color:var(--sub); font-size:.88rem; margin-bottom:12px;}
+.setup-chips{display:flex; flex-wrap:wrap; gap:6px;}
+.setup-cats{display:flex; flex-direction:column; gap:6px; max-height:262px; overflow:auto; padding-right:2px;}
+.setup-cat{display:flex; align-items:center; gap:10px; border:1px solid var(--line); border-radius:var(--r-sm); padding:8px 12px; font-size:.88rem; cursor:pointer;}
+.setup-cat:hover{background:var(--chipbg);}
+.setup-cat input{accent-color:var(--accent); width:15px; height:15px; flex:none; margin:0;}
+.setup-cat .n{margin-left:auto; color:var(--faint); font-size:.78rem;}
+.setup-quick{display:flex; gap:8px; margin-top:10px;}
+.setup-range-row{display:flex; align-items:center; gap:14px;}
+.setup-range-row input[type=range]{flex:1; accent-color:var(--accent);}
+.setup-range-row .setup-nlabel{font-size:.84rem; color:var(--sub); white-space:nowrap;}
+.setup-sum{font-size:.84rem; color:var(--faint); border-top:1px solid var(--line); padding-top:12px; margin-top:4px;}
+.setup-sum b{color:var(--ink);}
 .swatches{display:flex; gap:9px;}
 .swatch{width:36px; height:36px; border-radius:var(--r-sm); border:2px solid transparent; padding:3px; background:none; transition:border-color .15s;}
 .swatch i{display:block; width:100%; height:100%; border-radius:var(--r-xs);}

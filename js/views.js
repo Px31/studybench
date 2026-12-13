@@ -119,13 +119,13 @@ function viewHome(){
   if ($('#empty-add')) $('#empty-add').onclick = () => addKnowledgeModal();
   $('#view').querySelectorAll('[data-sact]').forEach(c => c.onclick = () => {
     const a = c.dataset.sact;
-    if (a === 'resume') startPlayer(latest);
+    if (a === 'resume') setupTestModal(latest);
     else if (a === 'add') addKnowledgeModal();
     else if (a === 'deck') openDeck(+c.dataset.d);
     else if (a === 'research') researchModal();
   });
   $('#view').querySelectorAll('[data-nav]').forEach(a => a.onclick = () => go(a.dataset.nav));
-  $('#view').querySelectorAll('[data-play]').forEach(c => c.onclick = () => startPlayer(findItem('tests', +c.dataset.play)));
+  $('#view').querySelectorAll('[data-play]').forEach(c => c.onclick = () => setupTestModal(findItem('tests', +c.dataset.play)));
   $('#view').querySelectorAll('[data-open-k]').forEach(c => c.onclick = () => knowledgeModal(+c.dataset.openK));
   $('#view').querySelectorAll('[data-deck]').forEach(c => c.onclick = () => openDeck(+c.dataset.deck));
 
@@ -144,7 +144,7 @@ function viewHome(){
     if (D.length) html += `<div class="overline">Flashcards</div>` + D.map(d => row(`data-sd="${d.id}"`, d.title, `${d.cards.length} cards`)).join('');
     box.innerHTML = html || `<div class="empty"><p>No matches for “${esc(q)}”.</p></div>`;
     box.querySelectorAll('[data-sk]').forEach(el => el.onclick = () => knowledgeModal(+el.dataset.sk));
-    box.querySelectorAll('[data-st]').forEach(el => el.onclick = () => startPlayer(findItem('tests', +el.dataset.st)));
+    box.querySelectorAll('[data-st]').forEach(el => el.onclick = () => setupTestModal(findItem('tests', +el.dataset.st)));
     box.querySelectorAll('[data-sd]').forEach(el => el.onclick = () => openDeck(+el.dataset.sd));
   });
 }
@@ -170,7 +170,7 @@ function addKnowledgeModal(){
     </div>`);
   const drawThumbs = () => {
     $('#f-thumbs').innerHTML = pending.map((f, i) => `
-      <div class="thumb"><img src="${URL.createObjectURL(f)}" alt=""><button class="x" data-i="${i}">✕</button></div>`).join('');
+      <div class="thumb"><img src="${URL.createObjectURL(f)}" alt=""><button class="x" data-i="${i}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6.5 6.5 11 11M17.5 6.5l-11 11"/></svg></button></div>`).join('');
     $('#f-thumbs').querySelectorAll('.x').forEach(b => b.onclick = () => { pending.splice(+b.dataset.i, 1); drawThumbs(); });
   };
   $('#f-photos').addEventListener('change', e => {
@@ -224,7 +224,7 @@ function knowledgeModal(id){
     ${imgs.length ? `
     <div class="field"><label>Photos: click one to open full size</label>
       <div class="thumbs" id="k-thumbs">${imgs.map(n => `
-        <div class="thumb"><a href="${mediaUrl(n)}" target="_blank"><img src="${mediaUrl(n)}" alt=""></a><button class="x" data-n="${esc(n)}" title="Remove photo">✕</button></div>`).join('')}
+        <div class="thumb"><a href="${mediaUrl(n)}" target="_blank"><img src="${mediaUrl(n)}" alt=""></a><button class="x" data-n="${esc(n)}" title="Remove photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6.5 6.5 11 11M17.5 6.5l-11 11"/></svg></button></div>`).join('')}
       </div>
     </div>` : ''}
     <div class="material">${esc(k.material) || '<i>No text material; this card is photos.</i>'}</div>
@@ -313,7 +313,7 @@ function viewLibrary(){
         <div class="meta"><span class="badge ${esc(k.source)}">${esc(k.source)}</span><span>${fmtDate(k.createdAt)}</span></div>
       </div>`).join('')}</div>`
     : `<div class="empty">
-        <svg class="eic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4zM20 4h-6a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h6z"/></svg>
+        <svg class="eic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.4C10.1 5 7.4 4.3 4.3 4.3v13.3c3.1 0 5.8.7 7.7 2 1.9-1.3 4.6-2 7.7-2V4.3c-3.1 0-5.8.7-7.7 2Z"/><path d="M12 6.4v13.2"/></svg>
         <h3>The library is empty</h3>
         <p>Add material by pasting it here, or paste it into Claude and let the MCP server file it for you.</p>
         <button class="btn primary" id="add-k2">＋ Add knowledge</button>
@@ -342,19 +342,19 @@ function viewTests(){
         </div>
         <div class="actions">
           <button class="btn soft sm" data-play="${t.id}">▶ Start</button>
-          <button class="iconbtn" data-tarch="${t.id}" title="Archive">▣</button>
-          <button class="iconbtn" data-tdel="${t.id}" title="Delete">✕</button>
+          <button class="iconbtn" data-tarch="${t.id}" title="Archive"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.6" y="4.4" width="16.8" height="4.4" rx="1.3"/><path d="M5.4 8.8v9a2.2 2.2 0 0 0 2.2 2.2h8.8a2.2 2.2 0 0 0 2.2-2.2v-9"/><path d="M9.9 12.4h4.2"/></svg></button>
+          <button class="iconbtn" data-tdel="${t.id}" title="Delete"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6.5 6.5 11 11M17.5 6.5l-11 11"/></svg></button>
         </div>
       </div>`).join('')
     : `<div class="empty">
-        <svg class="eic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5h10M9 12h10M9 19h10"/><path d="m4 5 1 1 2-2M4 12l1 1 2-2M4 19l1 1 2-2"/></svg>
+        <svg class="eic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.8h10a2 2 0 0 1 2 2v12.4a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5.8a2 2 0 0 1 2-2Z"/><path d="M8.6 8.6h6.8M8.6 12.2h4"/><path d="m12.4 16.9 1.7 1.7 3.3-3.7"/></svg>
         <h3>No tests yet</h3>
         <p>Open a knowledge card and hit Quick test, or ask Claude: “make me a 30-question test on my Quadratics card”.</p>
         <button class="btn primary" id="go-lib">Open library</button>
       </div>`}
   `;
   if ($('#go-lib')) $('#go-lib').onclick = () => go('library');
-  $('#view').querySelectorAll('[data-play]').forEach(b => b.onclick = () => startPlayer(findItem('tests', +b.dataset.play)));
+  $('#view').querySelectorAll('[data-play]').forEach(b => b.onclick = () => setupTestModal(findItem('tests', +b.dataset.play)));
   $('#view').querySelectorAll('[data-tarch]').forEach(b => b.onclick = async () => {
     const t = findItem('tests', +b.dataset.tarch);
     await API.patch('tests', t.id, { archived: !t.archived }); toast(t.archived ? 'Test restored' : 'Test archived'); render();
@@ -366,9 +366,70 @@ function viewTests(){
 }
 
 /* =====================================================================
+   Test setup: full, structured (by category), or random
+   ===================================================================== */
+function setupTestModal(test){
+  const qs = test.questions || [];
+  if (!qs.length){ toast('This test has no questions yet'); go('tests'); return; }
+  const counts = new Map();
+  qs.forEach(q => counts.set(q.category, (counts.get(q.category) || 0) + 1));
+  const cats = [...counts.entries()].map(([category, n]) => ({ category, n }));
+  let mode = 'full';
+  const sel = new Set(counts.keys());
+  let count = qs.length;
+  openModal(`
+    <h2>Start test</h2>
+    <div class="msub">${esc(test.title)} · ${qs.length} questions</div>
+    <div class="seg setup-seg">
+      <button data-m="full" class="on">Full test</button>
+      <button data-m="structured">Structured</button>
+      <button data-m="random">Random</button>
+    </div>
+    <div class="setup-pane" id="setup-pane"></div>
+    <div class="setup-sum" id="setup-sum"></div>
+    <div class="m-actions"><button class="btn ghost" id="setup-x">Cancel</button><button class="btn primary" id="setup-go">Start test</button></div>`);
+  const pane = $('#setup-pane'), sum = $('#setup-sum'), goBtn = $('#setup-go');
+  const refresh = () => {
+    if (mode === 'full'){
+      pane.innerHTML = `<div class="setup-note">Every question, in the order it was written.</div>
+        <div class="setup-chips">${cats.map(c => `<span class="topic">${esc(c.category)} · ${c.n}</span>`).join('')}</div>`;
+      sum.innerHTML = `<b>${qs.length}</b> questions · all categories`;
+    } else if (mode === 'structured'){
+      pane.innerHTML = `<div class="setup-note">Tick the categories you want to be tested on.</div>
+        <div class="setup-cats">${cats.map(c => `
+          <label class="setup-cat"><input type="checkbox" data-cat="${esc(c.category)}"${sel.has(c.category) ? ' checked' : ''}><span>${esc(c.category)}</span><span class="n">${c.n}</span></label>`).join('')}</div>
+        <div class="setup-quick"><button class="btn ghost sm" id="sq-all">All</button><button class="btn ghost sm" id="sq-none">None</button></div>`;
+      pane.querySelectorAll('[data-cat]').forEach(cb => cb.onchange = () => {
+        if (cb.checked) sel.add(cb.dataset.cat); else sel.delete(cb.dataset.cat);
+        refresh();
+      });
+      $('#sq-all').onclick = () => { cats.forEach(c => sel.add(c.category)); refresh(); };
+      $('#sq-none').onclick = () => { sel.clear(); refresh(); };
+      const n = cats.filter(c => sel.has(c.category)).reduce((a, c) => a + c.n, 0);
+      sum.innerHTML = `<b>${n}</b> question${n === 1 ? '' : 's'} · ${sel.size} of ${cats.length} categories`;
+      goBtn.disabled = n === 0;
+    } else {
+      pane.innerHTML = `<div class="setup-note">Shuffled order, and a shuffled pick you choose — you won't know what's coming.</div>
+        <div class="setup-range-row"><input type="range" id="setup-n" min="${Math.min(5, qs.length)}" max="${qs.length}" value="${count}"><span class="setup-nlabel">${count} of ${qs.length} questions</span></div>`;
+      $('#setup-n').oninput = e => { count = +e.target.value; sum.innerHTML = `<b>${count}</b> of ${qs.length} questions · random order`; e.target.nextElementSibling.textContent = `${count} of ${qs.length} questions`; };
+      sum.innerHTML = `<b>${count}</b> of ${qs.length} questions · random order`;
+    }
+    if (mode !== 'structured') goBtn.disabled = false;
+  };
+  document.querySelectorAll('.setup-seg button').forEach(b => b.onclick = () => {
+    mode = b.dataset.m;
+    document.querySelectorAll('.setup-seg button').forEach(x => x.classList.toggle('on', x === b));
+    refresh();
+  });
+  $('#setup-x').onclick = closeModal;
+  goBtn.onclick = () => { closeModal(); startPlayer(test, { mode, cats: [...sel], count }); };
+  refresh();
+}
+
+/* =====================================================================
    Player
    ===================================================================== */
-let P = null;   // { test, qs, idx, answers, phase }
+let P = null;   // { test, qs, idx, answers, phase, opts }
 
 /* Per-test study progress for the home dashboard: sb-prog = {id: {q, n, done, best, tries}} */
 function progGet(){
@@ -380,12 +441,21 @@ function progSet(id, patch){
   try { localStorage.setItem('sb-prog', JSON.stringify(all)); } catch {}
 }
 
-function startPlayer(test){
+function startPlayer(test, opts = {}){
   if (!test || !test.questions || !test.questions.length){ toast('This test has no questions yet'); go('tests'); return; }
   let qs;
   try { qs = normalizeQuestions(freshQuestions(test)); }
   catch (e){ toast('Bad question data: ' + e.message); go('tests'); return; }
-  P = { test, qs, idx: 0, answers: new Array(qs.length).fill(null), phase: 'answer', donk: new Set(), recovered: new Set() };
+  if (opts.mode === 'structured'){
+    const cats = new Set(opts.cats || []);
+    const picked = qs.filter(q => cats.has(q.category));
+    if (picked.length) qs = picked;
+  }
+  if (opts.mode === 'random'){
+    qs = shuffle(qs.slice());
+    if (opts.count && opts.count < qs.length) qs = qs.slice(0, opts.count);
+  }
+  P = { test, qs, idx: 0, answers: new Array(qs.length).fill(null), phase: 'answer', donk: new Set(), recovered: new Set(), opts };
   progSet(test.id, { q: 1, n: qs.length, done: false });
   go('player');
 }
@@ -396,7 +466,7 @@ function viewPlayer(){
   $('#view').innerHTML = `
     <div class="progress-row">
       <div class="progress-track"><div class="progress-fill" id="bar" style="width:${idx / n * 100}%"></div></div>
-      <div class="progress-label">Question ${idx + 1} of ${n}: ${esc(P.test.title)}</div>
+      <div class="progress-label">Question ${idx + 1} of ${n}: ${esc(P.test.title)}${P.opts && P.opts.mode === 'structured' ? ' · structured' : P.opts && P.opts.mode === 'random' ? ' · random' : ''}</div>
     </div>
     <div class="qcard" id="qcard">
       <span class="qcat">${esc(q.category)}</span>
@@ -754,7 +824,7 @@ function viewResults(){
     if (p < 1) requestAnimationFrame(tick);
   };
   requestAnimationFrame(tick);
-  $('#retest').onclick = () => startPlayer(test);
+  $('#retest').onclick = () => setupTestModal(test);
   $('#toTests').onclick = () => go('tests');
   $('#view').querySelectorAll('[data-jump]').forEach(b => b.onclick = () => {
     const el = $('#' + b.dataset.jump);
@@ -797,7 +867,7 @@ function viewFlashcards(){
         <div class="learnbar"><i style="width:${d.cards.length ? learned / d.cards.length * 100 : 0}%"></i></div>
       </div>`; }).join('')}</div>`
     : `<div class="empty">
-        <svg class="eic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="13" height="13" rx="2.5"/><path d="M8 3h11a2.5 2.5 0 0 1 2.5 2.5V18"/></svg>
+        <svg class="eic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.8 8.4v9a2.4 2.4 0 0 0 2.4 2.4h8.6"/><rect x="8.8" y="4.2" width="11.4" height="12.4" rx="2.2"/></svg>
         <h3>No decks yet</h3>
         <p>Finish a test with some misses and turn them into flashcards in one click, or ask Claude to make a deck from any knowledge card.</p>
         <button class="btn primary" id="go-tests">Browse tests</button>
@@ -923,10 +993,10 @@ function viewArchive(){
           <div class="actions">
             <button class="btn ghost sm" data-kopen="${k.id}">Open</button>
             <button class="btn soft sm" data-krest="${k.id}">Restore</button>
-            <button class="iconbtn" data-kdel="${k.id}">✕</button>
+            <button class="iconbtn" data-kdel="${k.id}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6.5 6.5 11 11M17.5 6.5l-11 11"/></svg></button>
           </div>
         </div>`).join('') : `<div class="empty arch-empty">
-          <svg class="eic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19V9M10 13h4"/></svg>
+          <svg class="eic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.6" y="4.4" width="16.8" height="4.4" rx="1.3"/><path d="M5.4 8.8v9a2.2 2.2 0 0 0 2.2 2.2h8.8a2.2 2.2 0 0 0 2.2-2.2v-9"/><path d="M9.9 12.4h4.2"/></svg>
           <p>No knowledge cards archived yet.</p>
           <button class="btn primary sm" id="arch-go-lib">Go to Library</button>
         </div>`}
@@ -939,10 +1009,10 @@ function viewArchive(){
           <div class="actions">
             <button class="btn soft sm" data-play="${t.id}">▶ Start</button>
             <button class="btn ghost sm" data-trest="${t.id}">Restore</button>
-            <button class="iconbtn" data-tdel="${t.id}">✕</button>
+            <button class="iconbtn" data-tdel="${t.id}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6.5 6.5 11 11M17.5 6.5l-11 11"/></svg></button>
           </div>
         </div>`).join('') : `<div class="empty arch-empty">
-          <svg class="eic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19V9M10 13h4"/></svg>
+          <svg class="eic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.6" y="4.4" width="16.8" height="4.4" rx="1.3"/><path d="M5.4 8.8v9a2.2 2.2 0 0 0 2.2 2.2h8.8a2.2 2.2 0 0 0 2.2-2.2v-9"/><path d="M9.9 12.4h4.2"/></svg>
           <p>No tests archived yet.</p>
           <button class="btn primary sm" id="arch-go-tests">Go to Tests</button>
         </div>`}
@@ -952,7 +1022,7 @@ function viewArchive(){
   $('#view').querySelectorAll('[data-kopen]').forEach(b => b.onclick = () => knowledgeModal(+b.dataset.kopen));
   $('#view').querySelectorAll('[data-krest]').forEach(b => b.onclick = async () => { await API.patch('library', +b.dataset.krest, { archived: false }); toast('Restored'); render(); });
   $('#view').querySelectorAll('[data-kdel]').forEach(b => b.onclick = () => confirmModal('Delete this knowledge card permanently?', 'Delete', async () => { await API.del('library', +b.dataset.kdel); toast('Deleted'); render(); }));
-  $('#view').querySelectorAll('[data-play]').forEach(b => b.onclick = () => startPlayer(findItem('tests', +b.dataset.play)));
+  $('#view').querySelectorAll('[data-play]').forEach(b => b.onclick = () => setupTestModal(findItem('tests', +b.dataset.play)));
   $('#view').querySelectorAll('[data-trest]').forEach(b => b.onclick = async () => { await API.patch('tests', +b.dataset.trest, { archived: false }); toast('Restored'); render(); });
   $('#view').querySelectorAll('[data-tdel]').forEach(b => b.onclick = () => confirmModal('Delete this test permanently?', 'Delete', async () => { await API.del('tests', +b.dataset.tdel); toast('Deleted'); render(); }));
 }
