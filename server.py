@@ -122,6 +122,13 @@ class Handler(SimpleHTTPRequestHandler):
     def log_message(self, fmt, *args):
         pass  # keep the console quiet
 
+    def end_headers(self):
+        # Last-Modified alone leaves index.html to heuristic browser caching
+        # for days: a restarted server still paints the old shell and its old
+        # ?v= assets. no-cache forces a revalidation on every navigation.
+        self.send_header("Cache-Control", "no-cache")
+        super().end_headers()
+
     def _json(self, obj, code=200):
         """Returns True so _route can signal "handled" — without it every API
         GET also fell through to static serving (traceback storm per request)."""
@@ -280,11 +287,22 @@ def main():
     if "--host" in sys.argv:
         host = sys.argv[sys.argv.index("--host") + 1]
     ensure_data()
-    httpd = ThreadingHTTPServer((host, PORT), Handler)
     url = f"http://localhost:{PORT}"
+    try:
+        httpd = ThreadingHTTPServer((host, PORT), Handler)
+    except OSError:
+        print(f"Port {PORT} is already in use — an older Studybench server is")
+        print("probably still running in another window. Open " + url + " to use it,")
+        print("or close that window (or start with --port N) and run again.")
+        sys.exit(1)
     print(f"Studybench running at {url}   (data: {DATA})")
     if "--no-browser" not in sys.argv:
-        threading.Timer(0.7, lambda: webbrowser.open(url)).start()
+        # Query the launch URL by index.html's mtime: a browser that cached the
+        # bare URL under an older server misses its cache entry and paints the
+        # new version on the first load instead of the stale shell.
+        idx = os.path.join(str(ROOT), "index.html")
+        stamp = int(os.path.getmtime(idx)) if os.path.exists(idx) else 1
+        threading.Timer(0.7, lambda: webbrowser.open(f"{url}/index.html?v={stamp}")).start()
     try:
         httpd.serve_forever()
     except KeyboardInterrupt:
