@@ -123,12 +123,15 @@ class Handler(SimpleHTTPRequestHandler):
         pass  # keep the console quiet
 
     def _json(self, obj, code=200):
+        """Returns True so _route can signal "handled" — without it every API
+        GET also fell through to static serving (traceback storm per request)."""
         body = json.dumps(obj, ensure_ascii=False).encode("utf-8")
         self.send_response(code)
         self.send_header("Content-Type", "application/json; charset=utf-8")
         self.send_header("Content-Length", str(len(body)))
         self.end_headers()
         self.wfile.write(body)
+        return True
 
     def _body(self):
         """JSON request body, or None when oversized / not parseable —
