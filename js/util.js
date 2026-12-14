@@ -70,20 +70,32 @@ function applyTheme(){
   if (l) l.textContent = eff === 'dark' ? 'Light mode' : 'Dark mode';
   const w = $('#theme-toggle .themewrap');
   if (w && _themeSeen){ w.classList.remove('pop'); void w.offsetWidth; w.classList.add('pop'); }
+  if (_themeSeen && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+    const rt = document.documentElement;
+    rt.classList.remove('sweep'); void rt.offsetWidth; rt.classList.add('sweep');
+    clearTimeout(_sweepT);
+    _sweepT = setTimeout(() => rt.classList.remove('sweep'), 750);
+  }
   _themeSeen = true;
 }
+let _sweepT = 0;
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { if (themePref === 'system') applyTheme(); });
 
-function drawParabola(canvas, a, h, k){
+/* prog (0..1) draws the graph in stages: grid fades, axes and the axis of
+   symmetry settle, the curve traces left-to-right with a pen dot, and the
+   vertex pops last with an ease-out-back overshoot. Omitted prog = full. */
+function drawParabola(canvas, a, h, k, prog){
   const ctx = canvas.getContext('2d');
   const W = canvas.width, H = canvas.height;
   const xmin = -10, xmax = 10, ymin = -10, ymax = 10;
   const X = x => (x - xmin) / (xmax - xmin) * W;
   const Y = y => H - (y - ymin) / (ymax - ymin) * H;
+  const pr = prog === undefined ? 1 : Math.min(1, Math.max(0, prog));
   const minor = cssVar('--track') || '#EFEDE5', major = cssVar('--line2') || '#E2DFD4';
   const accent = cssVar('--accent') || '#5147E8';
   ctx.fillStyle = cssVar('--sunken') || '#FCFBF8'; ctx.fillRect(0, 0, W, H);
   ctx.lineWidth = 1;
+  ctx.globalAlpha = Math.min(1, pr * 2.4);
   for (let g = xmin; g <= xmax; g++){
     ctx.strokeStyle = (g % 5 === 0) ? major : minor;
     ctx.beginPath(); ctx.moveTo(X(g), 0); ctx.lineTo(X(g), H); ctx.stroke();
@@ -100,23 +112,49 @@ function drawParabola(canvas, a, h, k){
     ctx.fillText(String(t), X(t) + 2, Y(0) + 13);
     ctx.fillText(String(t), X(0) + 4, Y(t) - 3);
   }
-  ctx.strokeStyle = accent; ctx.globalAlpha = .4;
+  ctx.strokeStyle = accent; ctx.globalAlpha = Math.min(.4, Math.max(0, (pr - .2) * .8));
   ctx.setLineDash([5, 5]);
   ctx.beginPath(); ctx.moveTo(X(h), 0); ctx.lineTo(X(h), H); ctx.stroke();
   ctx.setLineDash([]);
   ctx.globalAlpha = 1;
+  const cEnd = Math.min(1, Math.max(0, (pr - .18) / .62));
+  const pxE = Math.round(W * cEnd);
   ctx.strokeStyle = accent; ctx.lineWidth = 2.5;
   ctx.beginPath();
   let started = false;
-  for (let px = 0; px <= W; px++){
+  for (let px = 0; px <= pxE; px++){
     const x = xmin + (px / W) * (xmax - xmin);
     const y = a * (x - h) * (x - h) + k;
     if (y < ymin - 5 || y > ymax + 5){ started = false; continue; }
     if (!started){ ctx.moveTo(px, Y(y)); started = true; } else ctx.lineTo(px, Y(y));
   }
   ctx.stroke();
-  ctx.fillStyle = cssVar('--vertex') || '#E8A13C';
-  ctx.beginPath(); ctx.arc(X(h), Y(k), 4.5, 0, Math.PI * 2); ctx.fill();
+  if (pr > .18 && pr < .99 && cEnd < 1){
+    const x = xmin + (pxE / W) * (xmax - xmin);
+    const y = a * (x - h) * (x - h) + k;
+    if (y >= ymin - 5 && y <= ymax + 5){
+      ctx.fillStyle = accent;
+      ctx.beginPath(); ctx.arc(pxE, Y(y), 3.2, 0, Math.PI * 2); ctx.fill();
+    }
+  }
+  const vp = Math.min(1, Math.max(0, (pr - .82) / .18));
+  if (vp > 0){
+    const c1 = 1.70158, c3 = c1 + 1, t = vp - 1;
+    const s = 1 + c3 * t * t * t + c1 * t * t;
+    ctx.fillStyle = cssVar('--vertex') || '#E8A13C';
+    ctx.beginPath(); ctx.arc(X(h), Y(k), 4.5 * s, 0, Math.PI * 2); ctx.fill();
+  }
+}
+function drawParabolaAnim(canvas, a, h, k, dur){
+  if (!canvas) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches){ drawParabola(canvas, a, h, k); return; }
+  const t0 = performance.now(), d = dur || 800;
+  const tick = now => {
+    const p = Math.min(1, (now - t0) / d), e = 1 - Math.pow(1 - p, 2.2);
+    drawParabola(canvas, a, h, k, e);
+    if (p < 1) requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
 }
 
 /* ---- math typography ----

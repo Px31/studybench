@@ -483,6 +483,8 @@ function startPlayer(test, opts = {}){
 function viewPlayer(){
   const { qs, idx } = P, q = qs[idx], n = qs.length;
   const gq = graphFor(q);
+  const fresh = P.stagIdx !== idx;
+  P.stagIdx = idx;
   $('#view').innerHTML = `
     <div class="progress-row">
       <div class="progress-track"><div class="progress-fill" id="bar" style="width:${idx / n * 100}%"></div></div>
@@ -492,7 +494,7 @@ function viewPlayer(){
       <span class="qcat">${esc(q.category)}</span>
       ${q.stem ? `<div class="qstem">${mathHTML(q.stem)}</div>` : ''}
       <div class="qtext">${mathHTML(q.prompt)}${gq ? `<div class="graphbox"><canvas width="360" height="360"></canvas><div class="cap">y-range: −10 to 10 · yellow dot = vertex · dashed line = axis of symmetry</div></div>` : ''}</div>
-      <div class="options">${q.options.map((o, i) => `
+      <div class="options${fresh ? ' stagger' : ''}">${q.options.map((o, i) => `
         <button class="option" data-i="${i}"><span class="letter">${'ABCD'[i]}</span><span>${mathHTML(o)}</span><kbd class="kbd hint">${i + 1}</kbd></button>`).join('')}
       </div>
       <div class="learn-row">
@@ -506,7 +508,7 @@ function viewPlayer(){
       <div id="explain" class="slide"></div>
       <div id="learn" hidden></div>
     </div>`;
-  if (gq) drawParabola($('#qcard canvas'), gq.a, gq.h, gq.k);
+  if (gq) drawParabolaAnim($('#qcard canvas'), gq.a, gq.h, gq.k);
   $('#ihint').onclick = () => toggleHint(q);
   $('#iexplain').onclick = () => toggleExplain(q);
   $('#idk').onclick = () => markDk();
@@ -533,6 +535,8 @@ function viewPlayer(){
   };
 }
 
+const ockSVG = () => '<svg class="ock" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="24" d="m5.5 12.5 4.3 4.3L18.6 7.6"/></svg>';
+
 function submitAnswer(choice){
   P.phase = 'feedback';
   P.answers[P.idx] = choice;
@@ -542,8 +546,9 @@ function submitAnswer(choice){
   document.querySelectorAll('#qcard > .options .option').forEach(b => {
     b.disabled = true;
     const i = +b.dataset.i;
-    if (i === q.correctIndex) b.classList.add('correct');
-    else if (i === choice) b.classList.add('wrong');
+    if (i === q.correctIndex){ b.classList.add('correct'); b.insertAdjacentHTML('beforeend', ockSVG()); }
+    else if (i === choice) b.classList.add('wrong', 'shake');
+    else b.classList.add('dim');
   });
   $('#submit').remove();
   feedbackPanel(right ? 'good' : 'bad');
@@ -561,7 +566,8 @@ function markDk(){
   if (LN) closeLearn();
   document.querySelectorAll('#qcard > .options .option').forEach(b => {
     b.disabled = true;
-    if (+b.dataset.i === q.correctIndex) b.classList.add('correct');
+    if (+b.dataset.i === q.correctIndex){ b.classList.add('correct'); b.insertAdjacentHTML('beforeend', ockSVG()); }
+    else b.classList.add('dim');
   });
   const act = $('#submit');
   if (act) act.remove();
@@ -728,7 +734,7 @@ function renderLearn(){
         : right ? `<button class="btn primary sm" id="lback">${LN.nailed ? '✓ Recovered: back to the test' : 'Back to the test'} →</button>`
         : '<button class="btn ghost sm" id="ltry">Try another one →</button><button class="btn primary sm" id="lback">Back to the test</button>'}
     </div>`;
-  if (gq) drawParabola($('#learn canvas'), gq.a, gq.h, gq.k);
+  if (gq){ if (answered) drawParabola($('#learn canvas'), gq.a, gq.h, gq.k); else drawParabolaAnim($('#learn canvas'), gq.a, gq.h, gq.k); }
   if (answered && !right){
     $('#learn-fb').innerHTML = `
       <div class="learn-msg bad">
@@ -744,6 +750,10 @@ function renderLearn(){
         <div class="verdict">✓ Recovered: you flagged it, worked the steps, and nailed a fresh problem.</div>
         <ol>${LN.origin.explanation.map(s => `<li>${esc(s)}</li>`).join('')}</ol>`;
     }
+  }
+  if (answered && right && LN.nailed && LN.viaDk){
+    const po = L.querySelector('[data-pi="' + LN.pp + '"]');
+    if (po) po.classList.add('glowrec');
   }
   const popts = [...L.querySelectorAll('[data-pi]')];
   popts.forEach(b => b.addEventListener('click', () => {
@@ -778,17 +788,24 @@ function viewResults(){
               pct >= 60 ? 'Solid base. The missed topics need another pass.' : 'Time to revisit the explanations and retest.';
   const C = 2 * Math.PI * 70;
   const missed = qs.map((q, i) => ({ q, i })).filter(({ q, i }) => answers[i] !== q.correctIndex);
+  const burst = pct === 100 ? `<div class="burst" aria-hidden="true">${Array.from({ length: 14 }, (_, i) => {
+    const ang = (i / 14) * Math.PI * 2, d = 74 + (i % 3) * 30;
+    return `<span class="bsp" style="--dx:${Math.round(Math.cos(ang) * d)}px; --dy:${Math.round(Math.sin(ang) * d)}px; --r:${(i * 47) % 360}deg; --bd:${480 + i * 26}ms">${i % 2 ? '✦' : '✧'}</span>`;
+  }).join('')}</div>` : '';
 
   $('#view').innerHTML = `
     <div class="card scorebox">
-      <svg class="ring" viewBox="0 0 170 170">
-        <circle cx="85" cy="85" r="70" fill="none" stroke="${cssVar('--track')}" stroke-width="12"/>
-        <circle id="ring-arc" cx="85" cy="85" r="70" fill="none" stroke="${pct >= 70 ? cssVar('--good') : pct >= 50 ? cssVar('--warn') : cssVar('--bad')}"
-          stroke-width="12" stroke-linecap="round"
-          stroke-dasharray="${C}" stroke-dashoffset="${C}" data-target="${C * (1 - pct / 100)}"
-          transform="rotate(-90 85 85)"/>
-        <text id="ring-pct" x="85" y="93" text-anchor="middle" fill="${cssVar('--ink')}" font-size="34" font-weight="700">0%</text>
-      </svg>
+      <div class="ringwrap">
+        <svg class="ring" viewBox="0 0 170 170">
+          <circle cx="85" cy="85" r="70" fill="none" stroke="${cssVar('--track')}" stroke-width="12"/>
+          <circle id="ring-arc" cx="85" cy="85" r="70" fill="none" stroke="${pct >= 70 ? cssVar('--good') : pct >= 50 ? cssVar('--warn') : cssVar('--bad')}"
+            stroke-width="12" stroke-linecap="round"
+            stroke-dasharray="${C}" stroke-dashoffset="${C}" data-target="${C * (1 - pct / 100)}"
+            transform="rotate(-90 85 85)"/>
+          <text id="ring-pct" x="85" y="93" text-anchor="middle" fill="${cssVar('--ink')}" font-size="34" font-weight="700">0%</text>
+        </svg>
+        ${burst}
+      </div>
       <h2 id="score-big">0 / ${n}</h2>
       <div class="sub">${esc(test.title)}: ${msg}</div>
       ${dkCount ? `<div class="dk-stat">🤷 ${dkCount} didn't know${recCount ? ` · ✓ ${recCount} recovered` : ''}</div>` : ''}
@@ -828,7 +845,7 @@ function viewResults(){
   document.onkeydown = null;
   missed.forEach(({ q, i }) => {
     const g = graphFor(q);
-    if (g) drawParabola($('#rv-' + i + ' canvas'), g.a, g.h, g.k);
+    if (g) drawParabolaAnim($('#rv-' + i + ' canvas'), g.a, g.h, g.k);
   });
   // score reveal: ring sweep, count-up, category bars
   const arc = $('#ring-arc');
@@ -982,7 +999,14 @@ function viewDeck(){
 
 function renderDeckCard(){ go('deck'); }
 function curCard(){ return D.deck.cards[D.order[D.pos]]; }
-function flipCard(){ D.flipped = !D.flipped; $('#fc-card').classList.toggle('flipped', D.flipped); }
+function flipCard(){
+  D.flipped = !D.flipped;
+  $('#fc-card').classList.toggle('flipped', D.flipped);
+  if (!D.flipped){
+    const cg = graphFor(curCard());
+    if (cg) drawParabolaAnim($('#fc-card canvas'), cg.a, cg.h, cg.k);
+  }
+}
 function prevCard(){ if (D.pos > 0){ D.pos--; D.flipped = false; renderDeckCard(); } }
 function nextCard(){
   if (D.pos === D.order.length - 1){ D.done = true; renderDeckCard(); }

@@ -57,10 +57,31 @@ function go(name, params = {}){
   render();
   window.scrollTo(0, 0);
 }
+let _navLast = null;
+function drawIcon(btn){
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const els = [...btn.querySelectorAll('svg path, svg rect, svg circle')];
+  els.forEach(el => {
+    let len = 0;
+    try { len = el.getTotalLength(); } catch { return; }
+    if (!len) return;
+    el.style.transition = 'none';
+    el.style.strokeDasharray = len + ' ' + len;
+    el.style.strokeDashoffset = len;
+  });
+  void btn.offsetWidth;
+  els.forEach((el, i) => {
+    el.style.transition = 'stroke-dashoffset .5s cubic-bezier(.3,0,.2,1) ' + (i * .045) + 's';
+    el.style.strokeDashoffset = '0';
+    setTimeout(() => { el.style.transition = ''; el.style.strokeDasharray = ''; el.style.strokeDashoffset = ''; }, 750 + i * 45);
+  });
+}
 function render(){
   const active = { player: 'tests', results: 'tests', deck: 'flashcards' }[route.name] || route.name;
   /* active view highlight; settings maps to itself */
   document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.nav === active));
+  const ab = document.querySelector('.nav-btn[data-nav="' + active + '"]');
+  if (ab && active !== _navLast){ _navLast = active; drawIcon(ab); }
   $('#nav-lib-n').textContent = lib().length || '';
   $('#nav-tests-n').textContent = tsts().length || '';
   $('#nav-fc-n').textContent = decks().length || '';

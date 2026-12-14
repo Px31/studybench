@@ -660,3 +660,34 @@ html[data-theme=dark] .tic-sun{opacity:0; transform:rotate(-140deg) scale(.25);}
   .themewrap .tic, .tic-sun .rays path, .tic-moon .spark{transition-duration:.12s;}
   .themewrap.pop, .themewrap.pop .tring{animation:none;}
 }
+
+/* ---------- juice: option stagger, submit marks, star burst, theme sweep ---------- */
+.option{position:relative;}
+.options.stagger .option{animation:optin .34s var(--ease-ui) backwards;}
+.options.stagger .option:nth-child(1){animation-delay:0s;}
+.options.stagger .option:nth-child(2){animation-delay:.05s;}
+.options.stagger .option:nth-child(3){animation-delay:.1s;}
+.options.stagger .option:nth-child(4){animation-delay:.15s;}
+@keyframes optin{from{opacity:0; transform:translateY(7px);} to{opacity:1; transform:none;}}
+.option.dim{opacity:.5;}
+.option.shake{animation:oshake .42s var(--ease-snap);}
+@keyframes oshake{0%,100%{transform:translateX(0);} 20%{transform:translateX(-4px);} 40%{transform:translateX(4px);} 60%{transform:translateX(-3px);} 80%{transform:translateX(2px);}}
+.option .ock{position:absolute; right:12px; top:50%; margin-top:-8px; width:16px; height:16px; stroke:var(--good); stroke-width:2.6; fill:none; stroke-linecap:round; stroke-linejoin:round;}
+.option.correct .kbd.hint{opacity:0;}
+.option .ock path{stroke-dasharray:24; stroke-dashoffset:24; animation:ockdraw .38s .14s var(--ease-snap) forwards;}
+@keyframes ockdraw{to{stroke-dashoffset:0;}}
+.option.glowrec{animation:recglow 1.1s var(--ease-ui);}
+@keyframes recglow{0%{box-shadow:0 0 0 0 var(--accent-glow);} 35%{box-shadow:0 0 0 7px var(--accent-glow);} 100%{box-shadow:0 0 0 0 transparent;}}
+.ringwrap{position:relative; width:max-content; margin:0 auto;}
+.burst{position:absolute; left:50%; top:50%; width:0; height:0;}
+.bsp{position:absolute; left:0; top:0; color:var(--accent); font-size:15px; opacity:0; animation:starfly .95s var(--ease-ui) var(--bd,480ms) forwards;}
+@keyframes starfly{0%{opacity:0; transform:translate(-50%,-50%) scale(.3) rotate(0deg);} 14%{opacity:1;} 100%{opacity:0; transform:translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.05) rotate(var(--r));}}
+html{--sweepw:rgba(255,240,205,.5);}
+html[data-theme=dark]{--sweepw:rgba(44,34,86,.5);}
+html.sweep::before{content:''; position:fixed; inset:0; z-index:40; pointer-events:none; transform-origin:10% 90%; background:radial-gradient(circle at 10% 90%, var(--sweepw) 0%, transparent 58%); animation:sweepw .62s var(--ease-ui) forwards;}
+@keyframes sweepw{0%{opacity:0; transform:scale(.12);} 38%{opacity:1;} 100%{opacity:0; transform:scale(2.6);}}
+@media (prefers-reduced-motion: reduce){
+  .options.stagger .option{animation:none;}
+  .bsp{animation:none;}
+  html.sweep::before{animation:none;}
+}
