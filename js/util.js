@@ -61,12 +61,16 @@ try {
   themePref = localStorage.getItem('sb-theme') || 'light';
   accentName = localStorage.getItem('sb-accent') || 'indigo';
 } catch {}
+let _themeSeen = false;
 function applyTheme(){
   const eff = themePref === 'system' ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : themePref;
   document.documentElement.dataset.theme = eff;
   document.documentElement.dataset.accent = accentName;
   const l = $('#theme-toggle-l');
   if (l) l.textContent = eff === 'dark' ? 'Light mode' : 'Dark mode';
+  const w = $('#theme-toggle .themewrap');
+  if (w && _themeSeen){ w.classList.remove('pop'); void w.offsetWidth; w.classList.add('pop'); }
+  _themeSeen = true;
 }
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { if (themePref === 'system') applyTheme(); });
 

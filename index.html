@@ -41,7 +41,7 @@
     graph renders y = a(x-h)^2 + k; family indexes the generator that made
     the question (powers "I don't understand" similar-problem practice).
 -->
-<link rel="stylesheet" href="styles.css?v=20261213a">
+<link rel="stylesheet" href="styles.css?v=20261213c">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -69,7 +69,12 @@
     </nav>
     <button class="rail-toggle" id="rail-toggle" title="Collapse sidebar" aria-label="Toggle sidebar"><svg viewBox="0 0 24 24"><path d="M14.5 5.5 8 12l6.5 6.5M19.5 4.5v15"/></svg></button>
     <button class="nav-btn" id="theme-toggle" title="Toggle light/dark">
-      <svg viewBox="0 0 24 24"><path d="M19.8 13.2A8.3 8.3 0 1 1 10.8 4.2a6.7 6.7 0 0 0 9 9Z"/><path d="m17.9 3.2.75 1.85 1.85.75-1.85.75-.75 1.85-.75-1.85-1.85-.75 1.85-.75Z"/></svg><span class="nav-t" id="theme-toggle-l">Dark mode</span>
+      <span class="themewrap" aria-hidden="true">
+        <svg class="tic tic-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.4"/><g class="rays"><path d="M12 2.8v2.5"/><path d="M12 18.7v2.5"/><path d="M2.8 12h2.5"/><path d="M18.7 12h2.5"/><path d="m5.5 5.5 1.8 1.8"/><path d="m16.7 16.7 1.8 1.8"/><path d="m18.5 5.5-1.8 1.8"/><path d="m7.3 16.7-1.8 1.8"/></g></svg>
+        <svg class="tic tic-moon" viewBox="0 0 24 24"><path d="M19.8 13.2A8.3 8.3 0 1 1 10.8 4.2a6.7 6.7 0 0 0 9 9Z"/><path class="spark" d="m17.9 3.2.75 1.85 1.85.75-1.85.75-.75 1.85-.75-1.85-1.85-.75 1.85-.75Z"/></svg>
+        <span class="tring"></span>
+      </span>
+      <span class="nav-t" id="theme-toggle-l">Dark mode</span>
     </button>
     <div class="rail-claude">
       <div class="t">Ask Claude</div>
@@ -88,10 +93,10 @@
 <div id="modal-root"></div>
 <div id="toast" class="toast" hidden></div>
 
-<script src="js/util.js?v=20261213a"></script>
-<script src="js/generators.js?v=20261213a"></script>
-<script src="js/core.js?v=20261213a"></script>
-<script src="js/views.js?v=20261213a"></script>
-<script src="js/app.js?v=20261213a"></script>
+<script src="js/util.js?v=20261213c"></script>
+<script src="js/generators.js?v=20261213c"></script>
+<script src="js/core.js?v=20261213c"></script>
+<script src="js/views.js?v=20261213c"></script>
+<script src="js/app.js?v=20261213c"></script>
 </body>
 </html>

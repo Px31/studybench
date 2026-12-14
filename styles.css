@@ -528,6 +528,8 @@ body, .rail, .card, .rowcard, .qcard, .panel, .material, .promptbox, .option,
 .setup-cat input{accent-color:var(--accent); width:15px; height:15px; flex:none; margin:0;}
 .setup-cat .n{margin-left:auto; color:var(--faint); font-size:.78rem;}
 .setup-quick{display:flex; gap:8px; margin-top:10px;}
+.setup-qp{flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+.setup-q .n{max-width:45%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
 .setup-range-row{display:flex; align-items:center; gap:14px;}
 .setup-range-row input[type=range]{flex:1; accent-color:var(--accent);}
 .setup-range-row .setup-nlabel{font-size:.84rem; color:var(--sub); white-space:nowrap;}
@@ -621,4 +623,40 @@ body.no-agent .rail-claude{display:none;}
   .ring{width:140px; height:140px;}
   .fc-card{height:min(320px, 60vh);}
   .skip{left:12px;}
+}
+
+/* ---------- theme toggle: sun/moon morph ---------- */
+.themewrap{position:relative; flex:none; width:18px; height:18px; display:inline-block;}
+.themewrap .tic{position:absolute; inset:0; width:18px; height:18px; transition:opacity .3s ease, transform .55s var(--ease-ui);}
+.tic-sun circle{transform-box:view-box; transform-origin:12px 12px;}
+.tic-sun .rays path{transform-box:view-box; transform-origin:12px 12px; transform:scale(0); transition:transform .45s cubic-bezier(.34,1.56,.64,1);}
+.tic-sun .rays path:nth-child(1){transition-delay:.04s;}
+.tic-sun .rays path:nth-child(2){transition-delay:.07s;}
+.tic-sun .rays path:nth-child(3){transition-delay:.1s;}
+.tic-sun .rays path:nth-child(4){transition-delay:.13s;}
+.tic-sun .rays path:nth-child(5){transition-delay:.16s;}
+.tic-sun .rays path:nth-child(6){transition-delay:.19s;}
+.tic-sun .rays path:nth-child(7){transition-delay:.22s;}
+.tic-sun .rays path:nth-child(8){transition-delay:.25s;}
+.tic-moon .spark{transform-box:view-box; transform-origin:19.7px 7px; transform:scale(0) rotate(-120deg); transition:transform .55s cubic-bezier(.34,1.8,.64,1);}
+html[data-theme=light] .tic-sun{opacity:1; transform:none;}
+html[data-theme=light] .tic-sun .rays path{transform:scale(1);}
+html[data-theme=dark] .tic-moon{opacity:1; transform:none;}
+html[data-theme=dark] .tic-moon .spark{transform:none;}
+html[data-theme=light] .tic-moon{opacity:0; transform:rotate(140deg) scale(.25);}
+html[data-theme=dark] .tic-sun{opacity:0; transform:rotate(-140deg) scale(.25);}
+.tring{position:absolute; inset:-7px; border-radius:50%; border:2px solid var(--accent); opacity:0; pointer-events:none;}
+.themewrap.pop{animation:twirl .62s cubic-bezier(.34,.02,.24,1);}
+.themewrap.pop .tring{animation:ringpop .62s var(--ease-ui);}
+@keyframes twirl{0%{transform:rotate(0) scale(1);} 42%{transform:rotate(168deg) scale(.45);} 76%{transform:rotate(336deg) scale(1.14);} 100%{transform:rotate(360deg) scale(1);}}
+@keyframes ringpop{0%{opacity:.75; transform:scale(.35);} 100%{opacity:0; transform:scale(1.55);}}
+@keyframes sparktw{0%,100%{transform:scale(1) rotate(0deg);} 50%{transform:scale(1.25) rotate(16deg);}}
+@keyframes sunbreathe{0%,100%{transform:scale(1);} 50%{transform:scale(1.07);}}
+@media (prefers-reduced-motion: no-preference){
+  html[data-theme=dark] .tic-moon .spark{animation:sparktw 2.8s ease-in-out infinite .5s;}
+  html[data-theme=light] .tic-sun circle{animation:sunbreathe 3.4s ease-in-out infinite;}
+}
+@media (prefers-reduced-motion: reduce){
+  .themewrap .tic, .tic-sun .rays path, .tic-moon .spark{transition-duration:.12s;}
+  .themewrap.pop, .themewrap.pop .tring{animation:none;}
 }

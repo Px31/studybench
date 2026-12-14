@@ -376,6 +376,7 @@ function setupTestModal(test){
   const cats = [...counts.entries()].map(([category, n]) => ({ category, n }));
   let mode = 'full';
   const sel = new Set(counts.keys());
+  const selQ = new Set();
   let count = qs.length;
   openModal(`
     <h2>Start test</h2>
@@ -383,6 +384,7 @@ function setupTestModal(test){
     <div class="seg setup-seg">
       <button data-m="full" class="on">Full test</button>
       <button data-m="structured">Structured</button>
+      <button data-m="picked">Picked</button>
       <button data-m="random">Random</button>
     </div>
     <div class="setup-pane" id="setup-pane"></div>
@@ -408,13 +410,26 @@ function setupTestModal(test){
       const n = cats.filter(c => sel.has(c.category)).reduce((a, c) => a + c.n, 0);
       sum.innerHTML = `<b>${n}</b> question${n === 1 ? '' : 's'} · ${sel.size} of ${cats.length} categories`;
       goBtn.disabled = n === 0;
+    } else if (mode === 'picked'){
+      pane.innerHTML = `<div class="setup-note">Tick the exact questions for another run — Clear starts you over.</div>
+        <div class="setup-cats">${qs.map((q, i) => `
+          <label class="setup-cat setup-q"><input type="checkbox" data-q="${i}"${selQ.has(i) ? ' checked' : ''}><span class="setup-qp">${esc(q.prompt)}</span><span class="n">${esc(q.category)}</span></label>`).join('')}</div>
+        <div class="setup-quick"><button class="btn ghost sm" id="sq-all">All</button><button class="btn ghost sm" id="sq-clear">Clear</button></div>`;
+      pane.querySelectorAll('[data-q]').forEach(cb => cb.onchange = () => {
+        if (cb.checked) selQ.add(+cb.dataset.q); else selQ.delete(+cb.dataset.q);
+        refresh();
+      });
+      $('#sq-all').onclick = () => { qs.forEach((q, i) => selQ.add(i)); refresh(); };
+      $('#sq-clear').onclick = () => { selQ.clear(); refresh(); };
+      sum.innerHTML = `<b>${selQ.size}</b> question${selQ.size === 1 ? '' : 's'} picked · of ${qs.length}`;
+      goBtn.disabled = selQ.size === 0;
     } else {
       pane.innerHTML = `<div class="setup-note">Shuffled order, and a shuffled pick you choose — you won't know what's coming.</div>
         <div class="setup-range-row"><input type="range" id="setup-n" min="${Math.min(5, qs.length)}" max="${qs.length}" value="${count}"><span class="setup-nlabel">${count} of ${qs.length} questions</span></div>`;
       $('#setup-n').oninput = e => { count = +e.target.value; sum.innerHTML = `<b>${count}</b> of ${qs.length} questions · random order`; e.target.nextElementSibling.textContent = `${count} of ${qs.length} questions`; };
       sum.innerHTML = `<b>${count}</b> of ${qs.length} questions · random order`;
     }
-    if (mode !== 'structured') goBtn.disabled = false;
+    if (mode === 'full' || mode === 'random') goBtn.disabled = false;
   };
   document.querySelectorAll('.setup-seg button').forEach(b => b.onclick = () => {
     mode = b.dataset.m;
@@ -422,7 +437,7 @@ function setupTestModal(test){
     refresh();
   });
   $('#setup-x').onclick = closeModal;
-  goBtn.onclick = () => { closeModal(); startPlayer(test, { mode, cats: [...sel], count }); };
+  goBtn.onclick = () => { closeModal(); startPlayer(test, { mode, cats: [...sel], picked: [...selQ], count }); };
   refresh();
 }
 
@@ -451,6 +466,11 @@ function startPlayer(test, opts = {}){
     const picked = qs.filter(q => cats.has(q.category));
     if (picked.length) qs = picked;
   }
+  if (opts.mode === 'picked'){
+    const pick = new Set(opts.picked || []);
+    const chosen = qs.filter((q, i) => pick.has(i));
+    if (chosen.length) qs = chosen;
+  }
   if (opts.mode === 'random'){
     qs = shuffle(qs.slice());
     if (opts.count && opts.count < qs.length) qs = qs.slice(0, opts.count);
@@ -466,7 +486,7 @@ function viewPlayer(){
   $('#view').innerHTML = `
     <div class="progress-row">
       <div class="progress-track"><div class="progress-fill" id="bar" style="width:${idx / n * 100}%"></div></div>
-      <div class="progress-label">Question ${idx + 1} of ${n}: ${esc(P.test.title)}${P.opts && P.opts.mode === 'structured' ? ' · structured' : P.opts && P.opts.mode === 'random' ? ' · random' : ''}</div>
+      <div class="progress-label">Question ${idx + 1} of ${n}: ${esc(P.test.title)}${P.opts && P.opts.mode === 'structured' ? ' · structured' : P.opts && P.opts.mode === 'picked' ? ' · picked' : P.opts && P.opts.mode === 'random' ? ' · random' : ''}</div>
     </div>
     <div class="qcard" id="qcard">
       <span class="qcat">${esc(q.category)}</span>
